@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TRADE MASTERS: learn trading with structured courses, a virtual simulator, and professional tools. Educational use only.">
+<title>TRADE MASTERS - Trade Smarter. Learn Deeper. Become a Master.</title>
+<style>
+:root {
+  --navy: #0B1730; --navy2: #142744; --white: #FFFFFF; --gold: #D8AD57;
+  --slate: #8190A8; --ink: #0B1730; --line: #E4E8F0; --soft: #F5F7FB;
+  --up: #14A36B; --down: #D64545; --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; letter-spacing: .2px; }
+button, input, select { font-family: inherit; }
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+section { padding: 88px 0; }
+.eyebrow { color: var(--gold); font-weight: 700; font-size: .78rem; letter-spacing: 2.2px; text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin: 8px 0 12px; color: var(--navy); font-weight: 700; }
+.sub { color: var(--slate); max-width: 680px; margin: 0 0 36px; font-size: 1.02rem; }
+.note { color: var(--slate); font-size: .82rem; margin-top: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 10px; padding: 13px 24px; cursor: pointer; font-weight: 600; font-size: .98rem; text-decoration: none; transition: all .25s ease; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-gold:hover { background: #e6bd6c; transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(216,173,87,.7); }
+.btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,.35); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-navy:hover { background: var(--navy2); }
+.btn-sm { padding: 8px 14px; font-size: .88rem; }
+.btn-buy { background: var(--up); color: #fff; }
+.btn-sell { background: var(--down); color: #fff; }
+.btn-stop { background: transparent; color: var(--down); border: 1px solid var(--down); }
+header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: var(--white); border-bottom: 1px solid rgba(216,173,87,.25); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--gold); display: grid; place-items: center; color: var(--gold); font-family: Georgia, serif; font-weight: 700; }
+.brand-name { font-family: Georgia, serif; font-weight: 700; letter-spacing: 1.6px; font-size: 1.02rem; }
+.brand-name span { color: var(--gold); }
+.menu { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.menu a { text-decoration: none; color: rgba(255,255,255,.78); font-size: .9rem; transition: color .2s; }
+.menu a:hover { color: var(--gold); }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+select.lang { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 7px 8px; font-size: .85rem; }
+select.lang option { color: var(--ink); }
+.burger { display: none; background: none; border: 1px solid rgba(255,255,255,.3); color: var(--white); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+@media (max-width: 1080px) {
+  .menu { display: none; }
+  .menu.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--navy); padding: 16px 20px; gap: 14px; border-bottom: 1px solid rgba(216,173,87,.25); }
+  .burger { display: block; }
+  .nav-actions .btn-hide { display: none; }
+}
+.hero { background: radial-gradient(900px 420px at 80% -10%, rgba(216,173,87,.22), transparent 60%), linear-gradient(160deg, var(--navy) 0%, var(--navy2) 100%); color: var(--white); padding: 96px 0 84px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.1; margin: 14px 0 18px; font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p { color: rgba(255,255,255,.8); font-size: 1.08rem; max-width: 540px; margin: 0 0 30px; }
+.slogan { color: var(--gold); font-size: .78rem; letter-spacing: 2px; font-weight: 700; margin-top: 26px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-chart { background: rgba(255,255,255,.04); border: 1px solid rgba(216,173,87,.3); border-radius: 20px; padding: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.hero-chart .label { display: flex; justify-content: space-between; color: rgba(255,255,255,.7); font-size: .82rem; margin-bottom: 8px; }
+.hero-chart svg { width: 100%; height: auto; display: block; }
+.hero-chart .disc { font-size: .72rem; color: var(--slate); margin-top: 8px; }
+.market-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.mcard { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.mcard:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -24px rgba(11,23,48,.45); border-color: var(--gold); }
+.mcard .cat { color: var(--slate); font-size: .78rem; text-transform: uppercase; letter-spacing: 1.4px; }
+.mcard .sym { font-weight: 600; font-size: .9rem; color: var(--navy); display: flex; justify-content: space-between; margin-top: 10px; gap: 8px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.pill { font-size: .72rem; background: var(--soft); color: var(--slate); padding: 3px 8px; border-radius: 999px; }
+.why-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.why { background: var(--soft); border-radius: var(--radius); padding: 28px; border: 1px solid transparent; transition: border-color .25s, background .25s; }
+.why:hover { background: var(--white); border-color: var(--gold); }
+.why .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-size: 1.2rem; margin-bottom: 14px; }
+.why h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.12rem; }
+.why p { margin: 0; color: var(--slate); font-size: .95rem; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.tab { background: var(--white); border: 1px solid var(--line); color: var(--slate); padding: 9px 16px; border-radius: 999px; cursor: pointer; font-size: .9rem; font-weight: 600; transition: all .2s; }
+.tab:hover { color: var(--navy); }
+.tab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.grid2 { display: grid; gap: 22px; grid-template-columns: 1.2fr 1fr; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.progress { height: 8px; background: var(--soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); margin: 6px 0 18px; }
+.progress div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #e8c77d); transition: width .5s; }
+.lesson-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lesson-list li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: .95rem; gap: 8px; }
+.lesson-list li:hover { border-color: var(--gold); }
+.lesson-list li.on { background: var(--soft); border-color: var(--navy); font-weight: 600; }
+.lesson-list li .ok { color: var(--up); font-weight: 700; }
+.lesson-body h3 { margin: 0 0 10px; color: var(--navy); font-size: 1.4rem; }
+.lesson-body p { color: #33415c; }
+.example { background: var(--soft); border-inline-start: 3px solid var(--gold); padding: 12px 16px; border-radius: 8px; color: #33415c; font-size: .95rem; }
+.quiz { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+.quiz .q { font-weight: 600; color: var(--navy); margin: 14px 0 8px; }
+.quiz label { display: block; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: .95rem; }
+.quiz label:hover { border-color: var(--gold); }
+.quiz-result { font-weight: 600; margin-top: 10px; min-height: 22px; }
+.certificate { margin-top: 18px; border: 2px solid var(--gold); border-radius: 14px; padding: 22px; text-align: center; background: linear-gradient(180deg, #fff, #fbf7ee); display: none; }
+.certificate.show { display: block; animation: fade .6s ease; }
+@keyframes fade { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.certificate h4 { margin: 6px 0; color: var(--navy); font-size: 1.3rem; }
+.certificate small { color: var(--slate); display: block; margin-top: 8px; font-size: .78rem; }
+.terminal-section { background: var(--navy); color: var(--white); }
+.terminal-section h2 { color: var(--white); }
+.terminal-section .sub { color: rgba(255,255,255,.7); }
+.term { display: grid; gap: 14px; grid-template-columns: 1fr 300px; background: var(--navy2); border: 1px solid rgba(216,173,87,.25); border-radius: 18px; padding: 16px; }
+@media (max-width: 980px) { .term { grid-template-columns: 1fr; } }
+.term-panel { background: var(--navy); border-radius: 12px; padding: 14px; border: 1px solid rgba(255,255,255,.07); min-width: 0; }
+.term-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.term-top select, .tfs button { background: var(--navy2); color: var(--white); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 7px 10px; font-size: .88rem; }
+.tfs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tfs button.on { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.price-line { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.quote { font-size: .8rem; color: rgba(255,255,255,.65); font-variant-numeric: tabular-nums; }
+#chart { width: 100%; height: auto; display: block; border-radius: 10px; background: #081226; }
+.indicators { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: rgba(255,255,255,.75); margin-top: 8px; }
+.indicators b { color: var(--gold); }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: .78rem; color: rgba(255,255,255,.65); margin-bottom: 4px; }
+.field input, .field select { width: 100%; background: var(--navy2); color: var(--white); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 9px 10px; font-size: .95rem; }
+.field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
+.order-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.order-btns .btn { padding: 12px; }
+.acct { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.acct div { background: var(--navy2); border-radius: 8px; padding: 9px; }
+.acct span { display: block; font-size: .72rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .6px; }
+.acct b { font-variant-numeric: tabular-nums; }
+.bottom-term { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 14px; }
+@media (max-width: 760px) { .bottom-term { grid-template-columns: 1fr; } }
+.sec-title { font-size: .95rem; margin: 14px 0 8px; color: var(--gold); }
+.tbl { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: start; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.tbl th { color: rgba(255,255,255,.55); font-weight: 600; font-size: .72rem; text-transform: uppercase; }
+.empty { color: rgba(255,255,255,.55); font-size: .88rem; padding: 8px 0; }
+.sim-msg { min-height: 22px; font-size: .9rem; font-weight: 600; margin-top: 8px; }
+.disclaim-dark { color: rgba(255,255,255,.6); font-size: .8rem; margin-top: 12px; }
+.tools-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.tool h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.2rem; }
+.tool .exp { color: var(--slate); font-size: .9rem; margin-bottom: 14px; }
+.tool .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tool .field label { color: var(--slate); }
+.tool .field input, .tool .field select { background: var(--white); color: var(--ink); border-color: var(--line); }
+.tool .result { margin-top: 14px; background: var(--soft); border-radius: 10px; padding: 12px; font-size: .95rem; color: var(--navy); min-height: 56px; }
+.tool .btn { margin-top: 12px; }
+.analysis-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.article .tag { font-size: .75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.article h3 { color: var(--navy); margin: 8px 0; font-size: 1.14rem; }
+.article p { color: var(--slate); font-size: .94rem; margin: 0; }
+.cal-empty { border: 1px dashed var(--slate); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--slate); }
+.comp-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.comp-table th, .comp-table td { text-align: start; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+.comp-table th { color: var(--slate); font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; }
+.badge-gold { background: rgba(216,173,87,.15); color: #9a7429; padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+.testi-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.testi p { font-style: italic; color: #33415c; margin: 0 0 14px; }
+.testi .who { font-size: .85rem; color: var(--slate); }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 4px; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--navy); font-size: 1.02rem; list-style: none; }
+.faq summary::after { content: "+"; float: inline-end; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq p { color: var(--slate); margin: 10px 0 0; }
+footer { background: var(--navy); color: rgba(255,255,255,.75); padding: 60px 0 28px; }
+.foot-grid { display: grid; gap: 28px; grid-template-columns: 2fr 1fr 1fr 1fr; }
+@media (max-width: 800px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+footer h4 { color: var(--white); margin: 0 0 12px; font-size: .95rem; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+footer a { text-decoration: none; color: rgba(255,255,255,.7); font-size: .9rem; }
+footer a:hover { color: var(--gold); }
+.foot-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 36px; padding-top: 22px; font-size: .82rem; color: rgba(255,255,255,.6); }
+.risk-box { margin-top: 14px; font-size: .82rem; color: rgba(255,255,255,.6); max-width: 760px; }
+.dlg { position: fixed; inset: 0; background: rgba(11,23,48,.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+.dlg.open { display: flex; }
+.dlg-box { background: var(--white); border-radius: 18px; padding: 30px; max-width: 580px; width: 100%; max-height: 82vh; overflow-y: auto; animation: fade .3s ease; }
+.dlg-box h3 { margin: 0 0 12px; color: var(--navy); font-size: 1.5rem; }
+.dlg-box p { color: #33415c; font-size: .95rem; }
+.dlg-close { float: inline-end; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--slate); line-height: 1; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(120px); background: var(--navy); color: var(--white); padding: 12px 20px; border-radius: 10px; font-size: .92rem; border: 1px solid var(--gold); transition: transform .35s ease; z-index: 200; max-width: 90vw; text-align: center; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+html[dir="rtl"] .example { border-inline-start: none; border-inline-end: 3px solid var(--gold); }
+html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4 { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", Georgia, serif; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="TRADE MASTERS">
+      <span class="brand-mark">TM</span>
+      <span class="brand-name">TRADE <span>MASTERS</span></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#home" data-i18n="nav_home">Home</a></li>
+      <li><a href="#markets" data-i18n="nav_markets">Markets</a></li>
+      <li><a href="#simulator" data-i18n="nav_platform">Trading Platform</a></li>
+      <li><a href="#academy" data-i18n="nav_academy">Academy</a></li>
+      <li><a href="#analysis" data-i18n="nav_analysis">Market Analysis</a></li>
+      <li><a href="#tools" data-i18n="nav_tools">Trading Tools</a></li>
+      <li><a href="#competitions" data-i18n="nav_comp">Competitions</a></li>
+      <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+      </select>
+      <button class="btn btn-outline btn-sm btn-hide" id="loginBtn" data-i18n="login">Login</button>
+      <button class="btn btn-gold btn-sm btn-hide" id="registerBtn" data-i18n="register">Register</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Trading education and simulation</div>
+      <h1 data-i18n-html="hero_title">Master the Markets. <em>Master Your Future.</em></h1>
+      <p data-i18n="hero_sub">Learn with structured courses, practice with a realistic virtual simulator, and track your progress with professional tools. Everything here uses virtual money.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#academy" data-i18n="btn_start">Start Learning</a>
+        <a class="btn btn-outline" href="#simulator" data-i18n="btn_demo">Open Demo Account</a>
+      </div>
+      <div class="slogan" data-i18n="slogan">TRADE SMARTER. LEARN DEEPER. BECOME A MASTER.</div>
+    </div>
+    <div class="hero-chart">
+      <div class="label"><span data-i18n="hero_chart_label">EUR/USD · simulated</span><span id="heroPx">-</span></div>
+      <svg id="heroSvg" viewBox="0 0 520 240" aria-label="Simulated chart"></svg>
+      <div class="disc" data-i18n="hero_disc">Simulated illustration. Not a live or real market price.</div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="markets_eyebrow">Markets</div>
+    <h2 data-i18n="markets_title">Market Overview</h2>
+    <p class="sub" data-i18n="markets_sub">Prices below are simulated for education. Connect a licensed market-data provider to show live prices.</p>
+    <div class="market-grid" id="marketGrid"></div>
+    <p class="note" data-i18n="markets_note">Simulated prices, labeled as such. Not real-time quotes.</p>
+  </div>
+</section>
+
+<section id="about" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="why_eyebrow">Why Trade Masters</div>
+    <h2 data-i18n="why_title">Built to Teach, Not to Tempt</h2>
+    <p class="sub" data-i18n="why_sub">A structured path from first concepts to disciplined strategy, with tools that keep risk front and center.</p>
+    <div class="why-grid">
+      <div class="why"><div class="ico">◎</div><h3 data-i18n="why1_t">Professional learning paths</h3><p data-i18n="why1_p">Four levels, from beginner to master, with lessons, examples, and quizzes.</p></div>
+      <div class="why"><div class="ico">◈</div><h3 data-i18n="why2_t">Virtual trading simulator</h3><p data-i18n="why2_p">Practice buys, sells, stop-losses, and take-profits with virtual money only.</p></div>
+      <div class="why"><div class="ico">⌁</div><h3 data-i18n="why3_t">Trading tools</h3><p data-i18n="why3_p">Position sizing, risk/reward, pip, and profit calculators with clear explanations.</p></div>
+      <div class="why"><div class="ico">▲</div><h3 data-i18n="why4_t">Risk management education</h3><p data-i18n="why4_p">Learn to size positions and limit losses before you learn to chase gains.</p></div>
+      <div class="why"><div class="ico">▤</div><h3 data-i18n="why5_t">Performance tracking</h3><p data-i18n="why5_p">Follow your quiz progress and simulated results, with win rate and P/L.</p></div>
+      <div class="why"><div class="ico">◉</div><h3 data-i18n="why6_t">Global learning community</h3><p data-i18n="why6_p">Compete in simulated monthly challenges with learners worldwide.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="academy">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="academy_eyebrow">Academy</div>
+    <h2 data-i18n="academy_title">Trading Academy</h2>
+    <p class="sub" data-i18n="academy_sub">Choose a level, work through the lessons, and pass each quiz. Progress is saved on this device.</p>
+    <div class="tabs" id="levelTabs"></div>
+    <div class="progress"><div id="courseBar"></div></div>
+    <div class="grid2">
+      <div class="card"><ul class="lesson-list" id="lessonList"></ul></div>
+      <div class="card lesson-body" id="lessonBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="terminal-section" id="simulator">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="sim_eyebrow">Virtual simulator</div>
+    <h2 data-i18n="sim_title">Virtual Trading Simulator</h2>
+    <p class="sub" data-i18n="sim_sub">Trade a simulated market with virtual money. Buys fill at the ask, sells at the bid. No real orders are placed.</p>
+    <div class="term">
+      <div class="term-panel">
+        <div class="term-top">
+          <select id="symSel" aria-label="Instrument"></select>
+          <div class="tfs" id="tfs"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
+          <div class="price-line" id="tPx">-</div>
+          <div class="quote" id="tQuote">-</div>
+        </div>
+        <svg id="chart" viewBox="0 0 640 320" aria-label="Candlestick chart"></svg>
+        <div class="indicators">
+          <span><span data-i18n="ind_sma">SMA(20)</span>: <b id="sma">-</b></span>
+          <span><span data-i18n="ind_rsi">RSI(14)</span>: <b id="rsi">-</b></span>
+          <span><span data-i18n="ind_sess">Session</span>: <b id="sess">-</b></span>
+        </div>
+        <div class="bottom-term">
+          <div><h3 class="sec-title" data-i18n="open_pos">Open Positions</h3><div id="posBox"></div></div>
+          <div><h3 class="sec-title" data-i18n="trade_hist">Trade History</h3><div id="histBox"></div></div>
+        </div>
+      </div>
+      <div class="term-panel">
+        <div class="acct">
+          <div><span data-i18n="lbl_bal">Virtual balance</span><b id="bal">-</b></div>
+          <div><span data-i18n="lbl_eq">Equity</span><b id="eq">-</b></div>
+          <div><span data-i18n="lbl_upl">Open P/L</span><b id="upl">-</b></div>
+          <div><span data-i18n="lbl_wr">Win rate</span><b id="wr">-</b></div>
+        </div>
+        <div class="field"><label for="qty" data-i18n="lbl_qty">Position size (units)</label><input id="qty" type="number" min="1" step="1" value="10"></div>
+        <div class="field"><label for="sl" data-i18n="lbl_sl">Stop Loss (optional)</label><input id="sl" type="number" step="any" data-i18n-ph="ph_price" placeholder="Price"></div>
+        <div class="field"><label for="tp" data-i18n="lbl_tp">Take Profit (optional)</label><input id="tp" type="number" step="any" data-i18n-ph="ph_price" placeholder="Price"></div>
+        <div class="field"><label for="otype" data-i18n="lbl_otype">Order type</label>
+          <select id="otype"><option value="market" data-i18n="opt_market">Market (filled now)</option></select>
+        </div>
+        <div class="order-btns">
+          <button class="btn btn-buy" id="buy" data-i18n="btn_buy">Buy (simulated)</button>
+          <button class="btn btn-sell" id="sell" data-i18n="btn_sell">Sell (simulated)</button>
+        </div>
+        <div class="sim-msg" id="simMsg"></div>
+        <button class="btn btn-outline btn-sm" id="resetDemo" style="margin-top:10px;width:100%" data-i18n="btn_reset">Reset demo account</button>
+        <div class="disclaim-dark" data-i18n="disc_sim">Simulated results do not predict or guarantee future performance. Leverage is not used.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="tools_eyebrow">Trading tools</div>
+    <h2 data-i18n="tools_title">Trading Tools</h2>
+    <p class="sub" data-i18n="tools_sub">Each calculator explains its formula. Results are estimates for planning and learning.</p>
+    <div class="tools-grid">
+      <div class="card tool">
+        <h3 data-i18n="pz_t">Position Size Calculator</h3>
+        <div class="exp" data-i18n="pz_e">Units to trade so that a stop-loss hit loses only your chosen percentage of the account.</div>
+        <div class="fields">
+          <div class="field"><label data-i18n="pz_bal">Account balance ($)</label><input id="pz_bal" type="number" value="10000"></div>
+          <div class="field"><label data-i18n="pz_risk">Risk per trade (%)</label><input id="pz_risk" type="number" value="1" step="0.1"></div>
+          <div class="field"><label data-i18n="pz_entry">Entry price</label><input id="pz_entry" type="number" value="1.0842" step="any"></div>
+          <div class="field"><label data-i18n="pz_stop">Stop-loss price</label><input id="pz_stop" type="number" value="1.0800" step="any"></div>
+        </div>
+        <button class="btn btn-navy btn-sm" data-calc="pos" data-i18n="btn_calc">Calculate</button>
+        <div class="result" id="out_pos"></div>
+      </div>
+      <div class="card tool">
+        <h3 data-i18n="rr_t">Risk / Reward Calculator</h3>
+        <div class="exp" data-i18n="rr_e">Compares potential profit with potential loss for one trade.</div>
+        <div class="fields">
+          <div class="field"><label data-i18n="rr_entry">Entry price</label><input id="rr_entry" type="number" value="100" step="any"></div>
+          <div class="field"><label data-i18n="rr_sl">Stop-loss</label><input id="rr_sl" type="number" value="95" step="any"></div>
+          <div class="field"><label data-i18n="rr_tp">Take-profit</label><input id="rr_tp" type="number" value="115" step="any"></div>
+        </div>
+        <button class="btn btn-navy btn-sm" data-calc="rr" data-i18n="btn_calc">Calculate</button>
+        <div class="result" id="out_rr"></div>
+      </div>
+      <div class="card tool">
+        <h3 data-i18n="pip_t">Pip Calculator</h3>
+        <div class="exp" data-i18n="pip_e">Value of one pip for a currency pair. Pip size is 0.0001 for most pairs and 0.01 for JPY pairs.</div>
+        <div class="fields">
+          <div class="field"><label data-i18n="pip_type">Pair type</label><select id="pip_type"><option value="std" data-i18n="pip_std">Standard (e.g. EUR/USD)</option><option value="jpy" data-i18n="pip_jpy">JPY pair (e.g. USD/JPY)</option></select></div>
+          <div class="field"><label data-i18n="pip_units">Lot size (units)</label><input id="pip_units" type="number" value="10000"></div>
+          <div class="field"><label data-i18n="pip_n">Pips moved</label><input id="pip_n" type="number" value="20"></div>
+          <div class="field"><label data-i18n="pip_q">Quote price (for JPY)</label><input id="pip_q" type="number" value="150" step="any"></div>
+        </div>
+        <button class="btn btn-navy btn-sm" data-calc="pip" data-i18n="btn_calc">Calculate</button>
+        <div class="result" id="out_pip"></div>
+      </div>
+      <div class="card tool">
+        <h3 data-i18n="pl_t">Profit / Loss Calculator</h3>
+        <div class="exp" data-i18n="pl_e">Profit or loss for a trade, before commissions and spreads.</div>
+        <div class="fields">
+          <div class="field"><label data-i18n="pl_side">Direction</label><select id="pl_side"><option value="1" data-i18n="pl_long">Buy (long)</option><option value="-1" data-i18n="pl_short">Sell (short)</option></select></div>
+          <div class="field"><label data-i18n="pl_units">Units</label><input id="pl_units" type="number" value="10"></div>
+          <div class="field"><label data-i18n="pl_in">Entry price</label><input id="pl_in" type="number" value="100" step="any"></div>
+          <div class="field"><label data-i18n="pl_out">Exit price</label><input id="pl_out" type="number" value="110" step="any"></div>
+        </div>
+        <button class="btn btn-navy btn-sm" data-calc="pl" data-i18n="btn_calc">Calculate</button>
+        <div class="result" id="out_pl"></div>
+      </div>
+      <div class="card tool">
+        <h3 data-i18n="cg_t">Compound Growth Calculator</h3>
+        <div class="exp" data-i18n="cg_e">Illustrates how returns compound over time. Hypothetical numbers, not a forecast.</div>
+        <div class="fields">
+          <div class="field"><label data-i18n="cg_p">Starting amount ($)</label><input id="cg_p" type="number" value="1000"></div>
+          <div class="field"><label data-i18n="cg_m">Monthly addition ($)</label><input id="cg_m" type="number" value="100"></div>
+          <div class="field"><label data-i18n="cg_r">Annual return (%)</label><input id="cg_r" type="number" value="5"></div>
+          <div class="field"><label data-i18n="cg_y">Years</label><input id="cg_y" type="number" value="10"></div>
+        </div>
+        <button class="btn btn-navy btn-sm" data-calc="cg" data-i18n="btn_calc">Calculate</button>
+        <div class="result" id="out_cg"></div>
+      </div>
+      <div class="card tool">
+        <h3 data-i18n="cal_t">Economic Calendar</h3>
+        <div class="exp" data-i18n="cal_e">Upcoming releases and central bank events.</div>
+        <div class="cal-empty" data-i18n="cal_empty">No calendar data loaded. A licensed economic calendar provider is required to show verified events.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="analysis" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="analysis_eyebrow">Market analysis</div>
+    <h2 data-i18n="analysis_title">Market Analysis</h2>
+    <p class="sub" data-i18n="analysis_sub">Educational breakdowns written as illustrations. These are not forecasts or trade recommendations.</p>
+    <div class="analysis-grid">
+      <div class="card article"><div class="tag" data-i18n="a1_tag">Technical · Educational</div><h3 data-i18n="a1_t">Reading a double top</h3><p data-i18n="a1_p">How a repeated failure at the same resistance level can signal a possible reversal, and why confirmation matters before acting.</p></div>
+      <div class="card article"><div class="tag" data-i18n="a2_tag">Risk · Educational</div><h3 data-i18n="a2_t">Why the stop comes before the target</h3><p data-i18n="a2_p">Setting your maximum loss first keeps position size honest and makes risk/reward meaningful.</p></div>
+      <div class="card article"><div class="tag" data-i18n="a3_tag">Macro · Illustrative</div><h3 data-i18n="a3_t">How rate decisions move currencies</h3><p data-i18n="a3_p">A worked example of how interest-rate expectations can shift a currency pair, using hypothetical figures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="competitions">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="comp_eyebrow">Competitions</div>
+    <h2 data-i18n="comp_title">Monthly Demo Competition</h2>
+    <p class="sub" data-i18n="comp_sub">Rankings are based on simulated trading with virtual money. They do not reflect real trading skill or results.</p>
+    <div class="card" style="overflow-x:auto">
+      <table class="comp-table">
+        <tr><th data-i18n="c_rank">Rank</th><th data-i18n="c_trader">Trader</th><th data-i18n="c_ret">Simulated return</th><th data-i18n="c_badge">Badge</th></tr>
+        <tr><td>1</td><td data-i18n="c_s1">Sample Trader A</td><td class="up">+12.4%</td><td><span class="badge-gold" data-i18n="b1">Consistent</span></td></tr>
+        <tr><td>2</td><td data-i18n="c_s2">Sample Trader B</td><td class="up">+9.1%</td><td><span class="pill" data-i18n="b2">Risk Aware</span></td></tr>
+        <tr><td>3</td><td data-i18n="c_s3">Sample Trader C</td><td class="down">-1.8%</td><td><span class="pill" data-i18n="b3">Quiz Master</span></td></tr>
+      </table>
+    </div>
+    <p class="note" data-i18n="comp_note">Sample data for layout only. Competitions require accounts, which are not active in this preview.</p>
+  </div>
+</section>
+
+<section id="testimonials" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="testi_eyebrow">Testimonials</div>
+    <h2 data-i18n="testi_title">What Learners Say</h2>
+    <p class="sub" data-i18n="testi_sub">Sample testimonials for layout only. They will be replaced with real, permissioned feedback.</p>
+    <div class="testi-grid">
+      <div class="card testi"><p data-i18n="t1">"The stop-loss lesson changed how I think about risk, and I practiced it on the simulator first."</p><div class="who" data-i18n="t_who">Sample testimonial · Placeholder name</div></div>
+      <div class="card testi"><p data-i18n="t2">"The quizzes made me slow down and check my understanding before moving on."</p><div class="who" data-i18n="t_who">Sample testimonial · Placeholder name</div></div>
+      <div class="card testi"><p data-i18n="t3">"Clear explanations, no hype. The calculators are simple to follow."</p><div class="who" data-i18n="t_who">Sample testimonial · Placeholder name</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="faq_eyebrow">FAQ</div>
+    <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+    <p class="sub" data-i18n="faq_sub">Short answers to common questions.</p>
+    <div class="card faq">
+      <details><summary data-i18n="q1">Is this platform a broker? Can I trade real money here?</summary><p data-i18n="a1">No. TRADE MASTERS is an education and simulation platform. It does not execute real orders or hold client funds. Any future real-money service would require appropriate licensing and an authorized provider.</p></details>
+      <details><summary data-i18n="q2">Are the prices real?</summary><p data-i18n="a2">The prices on this page are simulated for education. Live market data requires a licensed data provider, and any live prices will be clearly labeled.</p></details>
+      <details><summary data-i18n="q3">Does the simulator guarantee results?</summary><p data-i18n="a3q">No. Simulated results do not predict or guarantee future performance and do not reflect real trading conditions such as slippage, liquidity, or emotions.</p></details>
+      <details><summary data-i18n="q4">Will I get a certificate?</summary><p data-i18n="a4">You can see a completion certificate after passing a level's quizzes. It is an educational record only and not a professional credential or license.</p></details>
+      <details><summary data-i18n="q5">Is my data stored?</summary><p data-i18n="a5">On this preview, academy progress and simulator state are stored only in your browser. Account-based storage requires the Supabase setup described in the next step.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><span class="brand-mark">TM</span><span class="brand-name">TRADE <span>MASTERS</span></span></div>
+        <p style="margin-top:12px;max-width:340px" data-i18n="foot_desc">Trade smarter. Learn deeper. Become a master. Education and simulation for aspiring traders.</p>
+      </div>
+      <div><h4 data-i18n="foot_platform">Platform</h4><ul><li><a href="#markets" data-i18n="nav_markets">Markets</a></li><li><a href="#simulator" data-i18n="foot_sim">Simulator</a></li><li><a href="#tools" data-i18n="nav_tools">Trading Tools</a></li><li><a href="#competitions" data-i18n="nav_comp">Competitions</a></li></ul></div>
+      <div><h4 data-i18n="foot_learn">Learn</h4><ul><li><a href="#academy" data-i18n="nav_academy">Academy</a></li><li><a href="#analysis" data-i18n="nav_analysis">Market Analysis</a></li><li><a href="#faq" data-i18n="foot_faq">FAQ</a></li></ul></div>
+      <div>
+        <h4 data-i18n="foot_legal">Legal</h4>
+        <ul>
+          <li><a href="#" data-legal="privacy" data-i18n="lg_privacy_l">Privacy Policy</a></li>
+          <li><a href="#" data-legal="terms" data-i18n="lg_terms_l">Terms and Conditions</a></li>
+          <li><a href="#" data-legal="risk" data-i18n="lg_risk_l">Risk Disclosure</a></li>
+          <li><a href="#" data-legal="disclaimer" data-i18n="lg_disc_l">Educational Disclaimer</a></li>
+          <li><a href="#" data-legal="cookies" data-i18n="lg_cookies_l">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="risk-box" data-i18n="foot_risk">Risk warning: Trading carries a high level of risk, and you can lose money. Most people who trade lose money over time. The content here is for education and simulation only, and it is not financial advice. Simulated and educational results do not guarantee future performance.</div>
+    <div class="foot-bottom" data-i18n="foot_copy">© TRADE MASTERS. All rights reserved. Social links will be added when official accounts are confirmed.</div>
+  </div>
+</footer>
+
+<div class="dlg" id="legal">
+  <div class="dlg-box">
+    <button class="dlg-close" id="legalClose" aria-label="Close">×</button>
+    <h3 id="legalTitle"></h3>
+    <div id="legalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================
+   TRANSLATIONS: English, French, Arabic
+   ===================================================== */
+const T = {
+en: {
+  nav_home: "Home", nav_markets: "Markets", nav_platform: "Trading Platform", nav_academy: "Academy", nav_analysis: "Market Analysis", nav_tools: "Trading Tools", nav_comp: "Competitions", nav_about: "About Us", login: "Login", register: "Register",
+  hero_eyebrow: "Trading education and simulation", hero_title: "Master the Markets. <em>Master Your Future.</em>", hero_sub: "Learn with structured courses, practice with a realistic virtual simulator, and track your progress with professional tools. Everything here uses virtual money.", btn_start: "Start Learning", btn_demo: "Open Demo Account", slogan: "TRADE SMARTER. LEARN DEEPER. BECOME A MASTER.", hero_chart_label: "EUR/USD · simulated", hero_disc: "Simulated illustration. Not a live or real market price.",
+  markets_eyebrow: "Markets", markets_title: "Market Overview", markets_sub: "Prices below are simulated for education. Connect a licensed market-data provider to show live prices.", markets_note: "Simulated prices, labeled as such. Not real-time quotes.", simulated: "Simulated",
+  cat_Forex: "Forex", cat_Gold: "Gold", cat_Crypto: "Crypto", cat_Stocks: "Stocks", cat_Indices: "Indices", cat_Commodities: "Commodities",
+  why_eyebrow: "Why Trade Masters", why_title: "Built to Teach, Not to Tempt", why_sub: "A structured path from first concepts to disciplined strategy, with tools that keep risk front and center.",
+  why1_t: "Professional learning paths", why1_p: "Four levels, from beginner to master, with lessons, examples, and quizzes.", why2_t: "Virtual trading simulator", why2_p: "Practice buys, sells, stop-losses, and take-profits with virtual money only.", why3_t: "Trading tools", why3_p: "Position sizing, risk/reward, pip, and profit calculators with clear explanations.", why4_t: "Risk management education", why4_p: "Learn to size positions and limit losses before you learn to chase gains.", why5_t: "Performance tracking", why5_p: "Follow your quiz progress and simulated results, with win rate and P/L.", why6_t: "Global learning community", why6_p: "Compete in simulated monthly challenges with learners worldwide.",
+  academy_eyebrow: "Academy", academy_title: "Trading Academy", academy_sub: "Choose a level, work through the lessons, and pass each quiz. Progress is saved on this device.",
+  lvl_0: "Beginner", lvl_1: "Intermediate", lvl_2: "Advanced", lvl_3: "Master",
+  lesson_word: "Lesson", of_word: "of", quiz_word: "Quiz", example_word: "Example:", check_btn: "Check answer", choose_first: "Choose an answer first.", correct_msg: "Correct. Lesson passed.", wrong_msg: "Not quite. Review the lesson and try again.", completion_word: "Completion", cert_title: "Level Complete", cert_body: "You passed every quiz in this level.", cert_note: "Simulated educational record stored on this device. Not a professional credential, license, or endorsement.",
+  sim_eyebrow: "Virtual simulator", sim_title: "Virtual Trading Simulator", sim_sub: "Trade a simulated market with virtual money. Buys fill at the ask, sells at the bid. No real orders are placed.",
+  ind_sma: "SMA(20)", ind_rsi: "RSI(14)", ind_sess: "Session", open_pos: "Open Positions", trade_hist: "Trade History", lbl_bal: "Virtual balance", lbl_eq: "Equity", lbl_upl: "Open P/L", lbl_wr: "Win rate", lbl_qty: "Position size (units)", lbl_sl: "Stop Loss (optional)", lbl_tp: "Take Profit (optional)", lbl_otype: "Order type", opt_market: "Market (filled now)", ph_price: "Price", btn_buy: "Buy (simulated)", btn_sell: "Sell (simulated)", btn_reset: "Reset demo account", disc_sim: "Simulated results do not predict or guarantee future performance. Leverage is not used.",
+  no_pos: "No open simulated positions.", no_hist: "No closed simulated trades yet.", col_asset: "Asset", col_side: "Side", col_qty: "Qty", col_entry: "Entry", col_pl: "Open P/L", col_exit: "Exit", col_reason: "Reason", col_close: "", buy_w: "Buy", sell_w: "Sell", close_btn: "Close",
+  m_qty_err: "Enter a position size of at least 1 unit.", m_sl_buy: "For a buy, stop loss must be below the entry.", m_sl_sell: "For a sell, stop loss must be above the entry.", m_tp_buy: "For a buy, take profit must be above the entry.", m_tp_sell: "For a sell, take profit must be below the entry.", m_funds: "Not enough virtual balance for this size.", m_opened: "Simulated {side} opened: {qty} {sym} at {px}.", m_closed: "Closed {sym}. Simulated P/L {pl}.", m_sl_hit: "{reason} hit on {sym}. Simulated P/L {pl}.", m_reset: "Demo account reset to $10,000 virtual balance.", reason_sl: "Stop Loss", reason_tp: "Take Profit", reason_manual: "Manual close",
+  tools_eyebrow: "Trading tools", tools_title: "Trading Tools", tools_sub: "Each calculator explains its formula. Results are estimates for planning and learning.", btn_calc: "Calculate", enter_vals: "Enter values and press Calculate.",
+  pz_t: "Position Size Calculator", pz_e: "Units to trade so that a stop-loss hit loses only your chosen percentage of the account.", pz_bal: "Account balance ($)", pz_risk: "Risk per trade (%)", pz_entry: "Entry price", pz_stop: "Stop-loss price", pz_err: "Enter valid positive values with a stop different from entry.", pz_risk_amt: "Risk amount", pz_dist: "Stop distance", pz_size: "Position size", pz_formula: "Formula: risk amount ÷ stop distance. Estimates only.", units: "units",
+  rr_t: "Risk / Reward Calculator", rr_e: "Compares potential profit with potential loss for one trade.", rr_entry: "Entry price", rr_sl: "Stop-loss", rr_tp: "Take-profit", rr_err: "Enter entry, stop, and target values.", rr_dir: "Check the direction: for a buy, target above entry and stop below.", rr_risk: "Risk", rr_reward: "Reward", rr_ratio: "Risk/Reward ratio", rr_formula: "Formula: reward distance ÷ risk distance.",
+  pip_t: "Pip Calculator", pip_e: "Value of one pip for a currency pair. Pip size is 0.0001 for most pairs and 0.01 for JPY pairs.", pip_type: "Pair type", pip_std: "Standard (e.g. EUR/USD)", pip_jpy: "JPY pair (e.g. USD/JPY)", pip_units: "Lot size (units)", pip_n: "Pips moved", pip_q: "Quote price (for JPY)", pip_err: "Enter a lot size and pip count.", pip_size: "Pip size", pip_val: "Value per pip", pip_total: "Value of {n} pips", pip_note: "Quote currency assumed USD. JPY pairs convert using the quote price.",
+  pl_t: "Profit / Loss Calculator", pl_e: "Profit or loss for a trade, before commissions and spreads.", pl_side: "Direction", pl_long: "Buy (long)", pl_short: "Sell (short)", pl_units: "Units", pl_in: "Entry price", pl_out: "Exit price", pl_err: "Enter units, entry, and exit prices.", pl_result: "Profit / loss", pl_formula: "Formula: (exit − entry) × direction × units. Excludes spread and commissions.",
+  cg_t: "Compound Growth Calculator", cg_e: "Illustrates how returns compound over time. Hypothetical numbers, not a forecast.", cg_p: "Starting amount ($)", cg_m: "Monthly addition ($)", cg_r: "Annual return (%)", cg_y: "Years", cg_err: "Enter valid values.", cg_total: "Total after {y} years", cg_contrib: "Total contributed", cg_growth: "Growth", cg_note: "Hypothetical figures with monthly compounding. Not a forecast or guarantee.",
+  cal_t: "Economic Calendar", cal_e: "Upcoming releases and central bank events.", cal_empty: "No calendar data loaded. A licensed economic calendar provider is required to show verified events.",
+  analysis_eyebrow: "Market analysis", analysis_title: "Market Analysis", analysis_sub: "Educational breakdowns written as illustrations. These are not forecasts or trade recommendations.",
+  a1_tag: "Technical · Educational", a1_t: "Reading a double top", a1_p: "How a repeated failure at the same resistance level can signal a possible reversal, and why confirmation matters before acting.", a2_tag: "Risk · Educational", a2_t: "Why the stop comes before the target", a2_p: "Setting your maximum loss first keeps position size honest and makes risk/reward meaningful.", a3_tag: "Macro · Illustrative", a3_t: "How rate decisions move currencies", a3_p: "A worked example of how interest-rate expectations can shift a currency pair, using hypothetical figures.",
+  comp_eyebrow: "Competitions", comp_title: "Monthly Demo Competition", comp_sub: "Rankings are based on simulated trading with virtual money. They do not reflect real trading skill or results.", comp_note: "Sample data for layout only. Competitions require accounts, which are not active in this preview.", c_rank: "Rank", c_trader: "Trader", c_ret: "Simulated return", c_badge: "Badge", c_s1: "Sample Trader A", c_s2: "Sample Trader B", c_s3: "Sample Trader C", b1: "Consistent", b2: "Risk Aware", b3: "Quiz Master",
+  testi_eyebrow: "Testimonials", testi_title: "What Learners Say", testi_sub: "Sample testimonials for layout only. They will be replaced with real, permissioned feedback.", t1: "\"The stop-loss lesson changed how I think about risk, and I practiced it on the simulator first.\"", t2: "\"The quizzes made me slow down and check my understanding before moving on.\"", t3: "\"Clear explanations, no hype. The calculators are simple to follow.\"", t_who: "Sample testimonial · Placeholder name",
+  faq_eyebrow: "FAQ", faq_title: "Frequently Asked Questions", faq_sub: "Short answers to common questions.",
+  q1: "Is this platform a broker? Can I trade real money here?", a1: "No. TRADE MASTERS is an education and simulation platform. It does not execute real orders or hold client funds. Any future real-money service would require appropriate licensing and an authorized provider.",
+  q2: "Are the prices real?", a2: "The prices on this page are simulated for education. Live market data requires a licensed data provider, and any live prices will be clearly labeled.",
+  q3: "Does the simulator guarantee results?", a3q: "No. Simulated results do not predict or guarantee future performance and do not reflect real trading conditions such as slippage, liquidity, or emotions.",
+  q4: "Will I get a certificate?", a4: "You can see a completion certificate after passing a level's quizzes. It is an educational record only and not a professional credential or license.",
+  q5: "Is my data stored?", a5: "On this preview, academy progress and simulator state are stored only in your browser. Account-based storage requires the Supabase setup described in the next step.",
+  foot_desc: "Trade smarter. Learn deeper. Become a master. Education and simulation for aspiring traders.", foot_platform: "Platform", foot_sim: "Simulator", foot_learn: "Learn", foot_faq: "FAQ", foot_legal: "Legal",
+  lg_privacy_l: "Privacy Policy", lg_terms_l: "Terms and Conditions", lg_risk_l: "Risk Disclosure", lg_disc_l: "Educational Disclaimer", lg_cookies_l: "Cookie Policy",
+  foot_risk: "Risk warning: Trading carries a high level of risk, and you can lose money. Most people who trade lose money over time. The content here is for education and simulation only, and it is not financial advice. Simulated and educational results do not guarantee future performance.",
+  foot_copy: "© TRADE MASTERS. All rights reserved. Social links will be added when official accounts are confirmed.",
+  auth_msg: "Accounts are not active in this preview. Account setup is in the next step.",
+  lg_privacy_t: "Privacy Policy", lg_privacy_b: "<p>This preview stores only your language choice, academy progress, and simulator state in your browser. We do not collect personal data on this page. A full policy will describe any data collected once accounts are enabled, and it requires legal review before launch.</p>",
+  lg_terms_t: "Terms and Conditions", lg_terms_b: "<p>TRADE MASTERS provides educational content and a simulator that uses virtual money. You may not use the platform for real-money trading through this site. Terms will be finalized with legal review before launch.</p>",
+  lg_risk_t: "Risk Disclosure", lg_risk_b: "<p>Trading carries a high level of risk, and you can lose money. Leverage can increase losses. Past performance, simulated or real, does not guarantee future results.</p>",
+  lg_disc_t: "Educational Disclaimer", lg_disc_b: "<p>All content is for education and simulation only. It is not investment, legal, or tax advice, and it is not a recommendation to buy or sell any asset.</p>",
+  lg_cookies_t: "Cookie Policy", lg_cookies_b: "<p>This preview uses browser storage (localStorage) only to remember your language, academy progress, and simulator state. No advertising or tracking cookies are used on this page.</p>"
+},
+fr: {
+  nav_home: "Accueil", nav_markets: "Marchés", nav_platform: "Plateforme de trading", nav_academy: "Académie", nav_analysis: "Analyse de marché", nav_tools: "Outils de trading", nav_comp: "Compétitions", nav_about: "À propos", login: "Connexion", register: "Inscription",
+  hero_eyebrow: "Formation et simulation de trading", hero_title: "Maîtrisez les marchés. <em>Maîtrisez votre avenir.</em>", hero_sub: "Apprenez avec des cours structurés, entraînez-vous sur un simulateur réaliste et suivez vos progrès avec des outils professionnels. Tout utilise de l'argent virtuel.", btn_start: "Commencer à apprendre", btn_demo: "Ouvrir un compte démo", slogan: "TRADE SMARTER. LEARN DEEPER. BECOME A MASTER.", hero_chart_label: "EUR/USD · simulé", hero_disc: "Illustration simulée. Ce n'est pas un cours réel ni en direct.",
+  markets_eyebrow: "Marchés", markets_title: "Aperçu des marchés", markets_sub: "Les prix ci-dessous sont simulés à des fins pédagogiques. Connectez un fournisseur de données de marché agréé pour afficher les cours en direct.", markets_note: "Prix simulés, signalés comme tels. Ce ne sont pas des cotations en temps réel.", simulated: "Simulé",
+  cat_Forex: "Forex", cat_Gold: "Or", cat_Crypto: "Crypto", cat_Stocks: "Actions", cat_Indices: "Indices", cat_Commodities: "Matières premières",
+  why_eyebrow: "Pourquoi Trade Masters", why_title: "Conçu pour enseigner, pas pour tenter", why_sub: "Un parcours structuré, des premiers concepts à une stratégie disciplinée, avec des outils qui placent le risque au centre.",
+  why1_t: "Parcours d'apprentissage professionnels", why1_p: "Quatre niveaux, du débutant au maître, avec leçons, exemples et quiz.", why2_t: "Simulateur de trading virtuel", why2_p: "Entraînez-vous aux achats, ventes, stop-loss et take-profit avec de l'argent virtuel uniquement.", why3_t: "Outils de trading", why3_p: "Calculateurs de taille de position, risque/rendement, pips et profits, avec explications claires.", why4_t: "Formation à la gestion du risque", why4_p: "Apprenez à dimensionner vos positions et à limiter les pertes avant de chercher les gains.", why5_t: "Suivi des performances", why5_p: "Suivez vos quiz et vos résultats simulés, avec taux de réussite et P/L.", why6_t: "Communauté d'apprentissage mondiale", why6_p: "Participez à des défis mensuels simulés avec des apprenants du monde entier.",
+  academy_eyebrow: "Académie", academy_title: "Académie de trading", academy_sub: "Choisissez un niveau, suivez les leçons et réussissez chaque quiz. Votre progression est enregistrée sur cet appareil.",
+  lvl_0: "Débutant", lvl_1: "Intermédiaire", lvl_2: "Avancé", lvl_3: "Maître",
+  lesson_word: "Leçon", of_word: "sur", quiz_word: "Quiz", example_word: "Exemple :", check_btn: "Vérifier la réponse", choose_first: "Choisissez d'abord une réponse.", correct_msg: "Correct. Leçon validée.", wrong_msg: "Pas tout à fait. Relisez la leçon et réessayez.", completion_word: "Achèvement", cert_title: "Niveau terminé", cert_body: "Vous avez réussi tous les quiz de ce niveau.", cert_note: "Dossier pédagogique simulé enregistré sur cet appareil. Ce n'est ni un diplôme professionnel, ni une licence, ni une approbation.",
+  sim_eyebrow: "Simulateur virtuel", sim_title: "Simulateur de trading virtuel", sim_sub: "Tradez un marché simulé avec de l'argent virtuel. Les achats s'exécutent au prix demandé (ask), les ventes au prix offert (bid). Aucun ordre réel n'est passé.",
+  ind_sma: "MMS(20)", ind_rsi: "RSI(14)", ind_sess: "Séance", open_pos: "Positions ouvertes", trade_hist: "Historique des trades", lbl_bal: "Solde virtuel", lbl_eq: "Capitaux propres", lbl_upl: "P/L latent", lbl_wr: "Taux de réussite", lbl_qty: "Taille de position (unités)", lbl_sl: "Stop Loss (facultatif)", lbl_tp: "Take Profit (facultatif)", lbl_otype: "Type d'ordre", opt_market: "Au marché (exécuté maintenant)", ph_price: "Prix", btn_buy: "Acheter (simulé)", btn_sell: "Vendre (simulé)", btn_reset: "Réinitialiser le compte démo", disc_sim: "Les résultats simulés ne prédisent ni ne garantissent les performances futures. Aucun effet de levier n'est utilisé.",
+  no_pos: "Aucune position simulée ouverte.", no_hist: "Aucun trade simulé clôturé pour l'instant.", col_asset: "Actif", col_side: "Sens", col_qty: "Qté", col_entry: "Entrée", col_pl: "P/L latent", col_exit: "Sortie", col_reason: "Motif", col_close: "", buy_w: "Achat", sell_w: "Vente", close_btn: "Clôturer",
+  m_qty_err: "Saisissez une taille de position d'au moins 1 unité.", m_sl_buy: "Pour un achat, le stop loss doit être sous le prix d'entrée.", m_sl_sell: "Pour une vente, le stop loss doit être au-dessus du prix d'entrée.", m_tp_buy: "Pour un achat, le take profit doit être au-dessus du prix d'entrée.", m_tp_sell: "Pour une vente, le take profit doit être sous le prix d'entrée.", m_funds: "Solde virtuel insuffisant pour cette taille.", m_opened: "{side} simulé ouvert : {qty} {sym} à {px}.", m_closed: "{sym} clôturé. P/L simulé {pl}.", m_sl_hit: "{reason} atteint sur {sym}. P/L simulé {pl}.", m_reset: "Compte démo réinitialisé à un solde virtuel de 10 000 $.", reason_sl: "Stop Loss", reason_tp: "Take Profit", reason_manual: "Clôture manuelle",
+  tools_eyebrow: "Outils de trading", tools_title: "Outils de trading", tools_sub: "Chaque calculateur explique sa formule. Les résultats sont des estimations pour la planification et l'apprentissage.", btn_calc: "Calculer", enter_vals: "Saisissez les valeurs puis cliquez sur Calculer.",
+  pz_t: "Calculateur de taille de position", pz_e: "Nombre d'unités à trader pour qu'un stop-loss ne fasse perdre que le pourcentage choisi du compte.", pz_bal: "Solde du compte ($)", pz_risk: "Risque par trade (%)", pz_entry: "Prix d'entrée", pz_stop: "Prix du stop-loss", pz_err: "Saisissez des valeurs positives valides, avec un stop différent du prix d'entrée.", pz_risk_amt: "Montant du risque", pz_dist: "Distance au stop", pz_size: "Taille de position", pz_formula: "Formule : montant du risque ÷ distance au stop. Estimations uniquement.", units: "unités",
+  rr_t: "Calculateur risque / rendement", rr_e: "Compare le gain potentiel et la perte potentielle d'un trade.", rr_entry: "Prix d'entrée", rr_sl: "Stop-loss", rr_tp: "Objectif (take-profit)", rr_err: "Saisissez les valeurs d'entrée, de stop et d'objectif.", rr_dir: "Vérifiez le sens : pour un achat, l'objectif doit être au-dessus de l'entrée et le stop en dessous.", rr_risk: "Risque", rr_reward: "Rendement", rr_ratio: "Ratio risque/rendement", rr_formula: "Formule : distance du gain ÷ distance du risque.",
+  pip_t: "Calculateur de pips", pip_e: "Valeur d'un pip pour une paire de devises. La taille du pip est 0,0001 pour la plupart des paires et 0,01 pour les paires JPY.", pip_type: "Type de paire", pip_std: "Standard (ex. EUR/USD)", pip_jpy: "Paire JPY (ex. USD/JPY)", pip_units: "Taille du lot (unités)", pip_n: "Pips parcourus", pip_q: "Cours (pour JPY)", pip_err: "Saisissez une taille de lot et un nombre de pips.", pip_size: "Taille du pip", pip_val: "Valeur par pip", pip_total: "Valeur de {n} pips", pip_note: "Devise de cotation supposée USD. Les paires JPY se convertissent au cours indiqué.",
+  pl_t: "Calculateur de profit / perte", pl_e: "Profit ou perte d'un trade, avant commissions et spreads.", pl_side: "Sens", pl_long: "Achat (long)", pl_short: "Vente (short)", pl_units: "Unités", pl_in: "Prix d'entrée", pl_out: "Prix de sortie", pl_err: "Saisissez les unités, le prix d'entrée et le prix de sortie.", pl_result: "Profit / perte", pl_formula: "Formule : (sortie − entrée) × sens × unités. Hors spread et commissions.",
+  cg_t: "Calculateur d'intérêts composés", cg_e: "Illustre la croissance composée des rendements dans le temps. Chiffres hypothétiques, pas une prévision.", cg_p: "Capital de départ ($)", cg_m: "Versement mensuel ($)", cg_r: "Rendement annuel (%)", cg_y: "Années", cg_err: "Saisissez des valeurs valides.", cg_total: "Total après {y} ans", cg_contrib: "Total versé", cg_growth: "Gain", cg_note: "Chiffres hypothétiques avec capitalisation mensuelle. Ni prévision ni garantie.",
+  cal_t: "Calendrier économique", cal_e: "Publications et événements des banques centrales à venir.", cal_empty: "Aucune donnée de calendrier chargée. Un fournisseur de calendrier économique agréé est nécessaire pour afficher des événements vérifiés.",
+  analysis_eyebrow: "Analyse de marché", analysis_title: "Analyse de marché", analysis_sub: "Analyses pédagogiques présentées comme des illustrations. Ce ne sont ni des prévisions ni des recommandations de trading.",
+  a1_tag: "Technique · Pédagogique", a1_t: "Lire un double sommet", a1_p: "Comment un échec répété au même niveau de résistance peut signaler un retournement possible, et pourquoi la confirmation compte avant d'agir.", a2_tag: "Risque · Pédagogique", a2_t: "Pourquoi le stop passe avant l'objectif", a2_p: "Fixer d'abord votre perte maximale garde une taille de position honnête et rend le ratio risque/rendement significatif.", a3_tag: "Macro · Illustratif", a3_t: "Comment les décisions de taux font bouger les devises", a3_p: "Un exemple détaillé montrant comment les anticipations de taux peuvent faire évoluer une paire de devises, avec des chiffres hypothétiques.",
+  comp_eyebrow: "Compétitions", comp_title: "Compétition démo mensuelle", comp_sub: "Les classements reposent sur des trades simulés avec de l'argent virtuel. Ils ne reflètent pas une vraie compétence ni de vrais résultats de trading.", comp_note: "Données d'exemple pour la mise en page uniquement. Les compétitions nécessitent des comptes, non actifs dans cet aperçu.", c_rank: "Rang", c_trader: "Trader", c_ret: "Rendement simulé", c_badge: "Badge", c_s1: "Trader exemple A", c_s2: "Trader exemple B", c_s3: "Trader exemple C", b1: "Régulier", b2: "Prudent", b3: "Maître du quiz",
+  testi_eyebrow: "Témoignages", testi_title: "Ce que disent les apprenants", testi_sub: "Témoignages d'exemple pour la mise en page uniquement. Ils seront remplacés par de vrais avis, avec autorisation.", t1: "« La leçon sur le stop-loss a changé ma façon de voir le risque, et je l'ai d'abord pratiquée sur le simulateur. »", t2: "« Les quiz m'ont obligé à ralentir et à vérifier ma compréhension avant d'avancer. »", t3: "« Des explications claires, sans battage. Les calculateurs sont simples à utiliser. »", t_who: "Témoignage d'exemple · Nom fictif",
+  faq_eyebrow: "FAQ", faq_title: "Questions fréquentes", faq_sub: "Réponses courtes aux questions courantes.",
+  q1: "Cette plateforme est-elle un courtier ? Puis-je trader de l'argent réel ici ?", a1: "Non. TRADE MASTERS est une plateforme de formation et de simulation. Elle n'exécute pas d'ordres réels et ne détient pas de fonds clients. Tout futur service en argent réel nécessiterait les agréments appropriés et un prestataire autorisé.",
+  q2: "Les prix sont-ils réels ?", a2: "Les prix de cette page sont simulés à des fins pédagogiques. Les données de marché en direct exigent un fournisseur agréé, et tout prix en direct sera clairement signalé.",
+  q3: "Le simulateur garantit-il des résultats ?", a3q: "Non. Les résultats simulés ne prédisent ni ne garantissent les performances futures et ne reflètent pas les conditions réelles, comme le glissement, la liquidité ou les émotions.",
+  q4: "Vais-je recevoir un certificat ?", a4: "Vous pouvez obtenir un certificat d'achèvement après avoir réussi les quiz d'un niveau. C'est uniquement un dossier pédagogique, et non un diplôme professionnel ni une licence.",
+  q5: "Mes données sont-elles stockées ?", a5: "Dans cet aperçu, la progression de l'académie et l'état du simulateur sont stockés uniquement dans votre navigateur. Un stockage lié à un compte nécessite la configuration Supabase décrite à l'étape suivante.",
+  foot_desc: "Tradez plus intelligemment. Apprenez plus en profondeur. Devenez un maître. Formation et simulation pour les traders en devenir.", foot_platform: "Plateforme", foot_sim: "Simulateur", foot_learn: "Apprendre", foot_faq: "FAQ", foot_legal: "Mentions légales",
+  lg_privacy_l: "Politique de confidentialité", lg_terms_l: "Conditions générales", lg_risk_l: "Information sur les risques", lg_disc_l: "Avertissement pédagogique", lg_cookies_l: "Politique de cookies",
+  foot_risk: "Avertissement sur les risques : le trading comporte un niveau de risque élevé, et vous pouvez perdre de l'argent. La plupart des personnes qui tradent perdent de l'argent sur la durée. Le contenu de ce site est uniquement pédagogique et de simulation, et ne constitue pas un conseil financier. Les résultats simulés et pédagogiques ne garantissent pas les performances futures.",
+  foot_copy: "© TRADE MASTERS. Tous droits réservés. Les liens vers les réseaux sociaux seront ajoutés une fois les comptes officiels confirmés.",
+  auth_msg: "Les comptes ne sont pas actifs dans cet aperçu. La configuration des comptes est prévue à l'étape suivante.",
+  lg_privacy_t: "Politique de confidentialité", lg_privacy_b: "<p>Cet aperçu stocke uniquement votre choix de langue, votre progression à l'académie et l'état du simulateur dans votre navigateur. Nous ne collectons aucune donnée personnelle sur cette page. Une politique complète décrira les données collectées une fois les comptes activés, et elle doit être revue par un juriste avant le lancement.</p>",
+  lg_terms_t: "Conditions générales", lg_terms_b: "<p>TRADE MASTERS fournit des contenus pédagogiques et un simulateur utilisant de l'argent virtuel. Vous ne pouvez pas utiliser ce site pour trader de l'argent réel. Les conditions seront finalisées après revue juridique avant le lancement.</p>",
+  lg_risk_t: "Information sur les risques", lg_risk_b: "<p>Le trading comporte un niveau de risque élevé, et vous pouvez perdre de l'argent. L'effet de levier peut augmenter les pertes. Les performances passées, simulées ou réelles, ne garantissent pas les résultats futurs.</p>",
+  lg_disc_t: "Avertissement pédagogique", lg_disc_b: "<p>Tout le contenu est à des fins pédagogiques et de simulation uniquement. Il ne constitue pas un conseil en investissement, juridique ou fiscal, ni une recommandation d'achat ou de vente d'un actif.</p>",
+  lg_cookies_t: "Politique de cookies", lg_cookies_b: "<p>Cet aperçu utilise le stockage du navigateur (localStorage) uniquement pour mémoriser votre langue, votre progression à l'académie et l'état du simulateur. Aucun cookie publicitaire ou de suivi n'est utilisé sur cette page.</p>"
+},
+ar: {
+  nav_home: "الرئيسية", nav_markets: "الأسواق", nav_platform: "منصة التداول", nav_academy: "الأكاديمية", nav_analysis: "تحليل السوق", nav_tools: "أدوات التداول", nav_comp: "المسابقات", nav_about: "من نحن", login: "تسجيل الدخول", register: "إنشاء حساب",
+  hero_eyebrow: "تعليم التداول والمحاكاة", hero_title: "أتقن الأسواق. <em>أتقن مستقبلك.</em>", hero_sub: "تعلّم عبر دورات منظمة، وتدرّب على محاكٍ واقعي للتداول، وتابع تقدمك بأدوات احترافية. كل شيء هنا يستخدم أموالاً افتراضية.", btn_start: "ابدأ التعلم", btn_demo: "افتح حساباً تجريبياً", slogan: "TRADE SMARTER. LEARN DEEPER. BECOME A MASTER.", hero_chart_label: "EUR/USD · محاكاة", hero_disc: "رسم توضيحي محاكى. ليس سعراً حياً أو حقيقياً للسوق.",
+  markets_eyebrow: "الأسواق", markets_title: "نظرة عامة على الأسواق", markets_sub: "الأسعار أدناه محاكاة لأغراض تعليمية. اربط مزود بيانات سوق مرخصاً لعرض الأسعار الحية.", markets_note: "أسعار محاكاة، وموسومة كذلك. ليست عروض أسعار لحظية.", simulated: "محاكاة",
+  cat_Forex: "الفوركس", cat_Gold: "الذهب", cat_Crypto: "العملات الرقمية", cat_Stocks: "الأسهم", cat_Indices: "المؤشرات", cat_Commodities: "السلع",
+  why_eyebrow: "لماذا Trade Masters", why_title: "صُمم للتعليم، لا للإغراء", why_sub: "مسار منظم من المفاهيم الأولى إلى استراتيجية منضبطة، مع أدوات تضع إدارة المخاطر في المقدمة.",
+  why1_t: "مسارات تعليمية احترافية", why1_p: "أربعة مستويات، من المبتدئ إلى الماهر، مع دروس وأمثلة واختبارات.", why2_t: "محاكي تداول افتراضي", why2_p: "تدرّب على الشراء والبيع ووقف الخسارة وجني الأرباح بأموال افتراضية فقط.", why3_t: "أدوات التداول", why3_p: "حاسبات لحجم المركز والمخاطرة والعائد والنقاط والربح، مع شروح واضحة.", why4_t: "تعليم إدارة المخاطر", why4_p: "تعلّم تحديد حجم المراكز وتقليص الخسائر قبل أن تسعى وراء الأرباح.", why5_t: "متابعة الأداء", why5_p: "تابع تقدمك في الاختبارات ونتائجك المحاكاة، مع نسبة النجاح والربح والخسارة.", why6_t: "مجتمع تعلم عالمي", why6_p: "نافس في تحديات شهرية محاكاة مع متعلمين من حول العالم.",
+  academy_eyebrow: "الأكاديمية", academy_title: "أكاديمية التداول", academy_sub: "اختر مستوى، واعمل على الدروس، واجتز كل اختبار. يُحفظ تقدمك على هذا الجهاز.",
+  lvl_0: "مبتدئ", lvl_1: "متوسط", lvl_2: "متقدم", lvl_3: "ماهر",
+  lesson_word: "الدرس", of_word: "من", quiz_word: "اختبار", example_word: "مثال:", check_btn: "تحقق من الإجابة", choose_first: "اختر إجابة أولاً.", correct_msg: "إجابة صحيحة. تم اجتياز الدرس.", wrong_msg: "ليس تماماً. راجع الدرس وحاول مرة أخرى.", completion_word: "الإنجاز", cert_title: "اكتمل المستوى", cert_body: "لقد اجتزت كل اختبارات هذا المستوى.", cert_note: "سجل تعليمي محاكى محفوظ على هذا الجهاز. ليس شهادة مهنية أو ترخيصاً أو تزكية.",
+  sim_eyebrow: "المحاكي الافتراضي", sim_title: "محاكي التداول الافتراضي", sim_sub: "تداول سوقاً محاكى بأموال افتراضية. تُنفَّذ عمليات الشراء بسعر الطلب (Ask) وعمليات البيع بسعر العرض (Bid). لا تُنفَّذ أي أوامر حقيقية.",
+  ind_sma: "المتوسط المتحرك (20)", ind_rsi: "مؤشر RSI (14)", ind_sess: "الجلسة", open_pos: "المراكز المفتوحة", trade_hist: "سجل الصفقات", lbl_bal: "الرصيد الافتراضي", lbl_eq: "حقوق الملكية", lbl_upl: "الربح/الخسارة المفتوحة", lbl_wr: "نسبة الربح", lbl_qty: "حجم المركز (وحدات)", lbl_sl: "وقف الخسارة (اختياري)", lbl_tp: "جني الأرباح (اختياري)", lbl_otype: "نوع الأمر", opt_market: "بسعر السوق (يُنفَّذ الآن)", ph_price: "السعر", btn_buy: "شراء (محاكاة)", btn_sell: "بيع (محاكاة)", btn_reset: "إعادة ضبط الحساب التجريبي", disc_sim: "النتائج المحاكاة لا تتنبأ بالأداء المستقبلي ولا تضمنه. لا يُستخدم الرافع المالي.",
+  no_pos: "لا توجد مراكز محاكاة مفتوحة.", no_hist: "لا توجد صفقات محاكاة مغلقة بعد.", col_asset: "الأصل", col_side: "الاتجاه", col_qty: "الكمية", col_entry: "الدخول", col_pl: "الربح/الخسارة المفتوحة", col_exit: "الخروج", col_reason: "السبب", col_close: "", buy_w: "شراء", sell_w: "بيع", close_btn: "إغلاق",
+  m_qty_err: "أدخل حجم مركز لا يقل عن وحدة واحدة.", m_sl_buy: "في الشراء، يجب أن يكون وقف الخسارة أدنى من سعر الدخول.", m_sl_sell: "في البيع، يجب أن يكون وقف الخسارة أعلى من سعر الدخول.", m_tp_buy: "في الشراء، يجب أن يكون جني الأرباح أعلى من سعر الدخول.", m_tp_sell: "في البيع، يجب أن يكون جني الأرباح أدنى من سعر الدخول.", m_funds: "الرصيد الافتراضي غير كافٍ لهذا الحجم.", m_opened: "تم فتح {side} محاكى: {qty} {sym} عند {px}.", m_closed: "تم إغلاق {sym}. الربح/الخسارة المحاكاة {pl}.", m_sl_hit: "تم تفعيل {reason} على {sym}. الربح/الخسارة المحاكاة {pl}.", m_reset: "تمت إعادة ضبط الحساب التجريبي إلى رصيد افتراضي قدره 10,000 $.", reason_sl: "وقف الخسارة", reason_tp: "جني الأرباح", reason_manual: "إغلاق يدوي",
+  tools_eyebrow: "أدوات التداول", tools_title: "أدوات التداول", tools_sub: "كل حاسبة تشرح معادلتها. النتائج تقديرية للتخطيط والتعلم.", btn_calc: "احسب", enter_vals: "أدخل القيم ثم اضغط احسب.",
+  pz_t: "حاسبة حجم المركز", pz_e: "عدد الوحدات التي تتداولها بحيث لا تخسر عند تفعيل وقف الخسارة سوى النسبة التي تختارها من الحساب.", pz_bal: "رصيد الحساب ($)", pz_risk: "المخاطرة لكل صفقة (%)", pz_entry: "سعر الدخول", pz_stop: "سعر وقف الخسارة", pz_err: "أدخل قيماً موجبة صحيحة، ويكون وقف الخسارة مختلفاً عن سعر الدخول.", pz_risk_amt: "مبلغ المخاطرة", pz_dist: "المسافة إلى وقف الخسارة", pz_size: "حجم المركز", pz_formula: "المعادلة: مبلغ المخاطرة ÷ المسافة إلى وقف الخسارة. تقديرات فقط.", units: "وحدة",
+  rr_t: "حاسبة المخاطرة / العائد", rr_e: "تقارن الربح المحتمل بالخسارة المحتملة لصفقة واحدة.", rr_entry: "سعر الدخول", rr_sl: "وقف الخسارة", rr_tp: "هدف الربح", rr_err: "أدخل قيم الدخول ووقف الخسارة والهدف.", rr_dir: "تحقق من الاتجاه: في الشراء يكون الهدف أعلى من الدخول ووقف الخسارة أدنى منه.", rr_risk: "المخاطرة", rr_reward: "العائد", rr_ratio: "نسبة المخاطرة / العائد", rr_formula: "المعادلة: مسافة العائد ÷ مسافة المخاطرة.",
+  pip_t: "حاسبة النقاط (Pip)", pip_e: "قيمة نقطة واحدة لزوج عملات. حجم النقطة 0.0001 لمعظم الأزواج و0.01 لأزواج الين.", pip_type: "نوع الزوج", pip_std: "قياسي (مثل EUR/USD)", pip_jpy: "زوج ين (مثل USD/JPY)", pip_units: "حجم اللوت (وحدات)", pip_n: "عدد النقاط المتحركة", pip_q: "سعر الاقتباس (للين)", pip_err: "أدخل حجم اللوت وعدد النقاط.", pip_size: "حجم النقطة", pip_val: "قيمة النقطة الواحدة", pip_total: "قيمة {n} نقطة", pip_note: "نفترض أن عملة الاقتباس هي الدولار. تُحوَّل أزواج الين باستخدام سعر الاقتباس.",
+  pl_t: "حاسبة الربح / الخسارة", pl_e: "الربح أو الخسارة لصفقة، قبل العمولات والفروق السعرية.", pl_side: "الاتجاه", pl_long: "شراء (صعود)", pl_short: "بيع (هبوط)", pl_units: "الوحدات", pl_in: "سعر الدخول", pl_out: "سعر الخروج", pl_err: "أدخل الوحدات وسعر الدخول وسعر الخروج.", pl_result: "الربح / الخسارة", pl_formula: "المعادلة: (الخروج − الدخول) × الاتجاه × الوحدات. لا تشمل الفروق السعرية والعمولات.",
+  cg_t: "حاسبة النمو المركب", cg_e: "توضح كيف تتراكم العوائد مع الوقت. أرقام افتراضية، وليست توقعاً.", cg_p: "المبلغ الابتدائي ($)", cg_m: "الإضافة الشهرية ($)", cg_r: "العائد السنوي (%)", cg_y: "السنوات", cg_err: "أدخل قيماً صحيحة.", cg_total: "الإجمالي بعد {y} سنوات", cg_contrib: "إجمالي المساهمات", cg_growth: "النمو", cg_note: "أرقام افتراضية مع تركيب شهري. ليست توقعاً ولا ضماناً.",
+  cal_t: "التقويم الاقتصادي", cal_e: "الإصدارات القادمة وأحداث البنوك المركزية.", cal_empty: "لم يتم تحميل بيانات التقويم. يلزم مزود تقويم اقتصادي مرخص لعرض أحداث موثقة.",
+  analysis_eyebrow: "تحليل السوق", analysis_title: "تحليل السوق", analysis_sub: "شروح تعليمية مكتوبة كأمثلة توضيحية. ليست توقعات ولا توصيات بالتداول.",
+  a1_tag: "فني · تعليمي", a1_t: "قراءة القمة المزدوجة", a1_p: "كيف يمكن لفشل متكرر عند مستوى المقاومة نفسه أن يشير إلى انعكاس محتمل، ولماذا يهم التأكيد قبل التصرف.", a2_tag: "مخاطرة · تعليمي", a2_t: "لماذا يأتي وقف الخسارة قبل الهدف", a2_p: "تحديد أقصى خسارة أولاً يحافظ على حجم مركز سليم ويجعل نسبة المخاطرة إلى العائد ذات معنى.", a3_tag: "اقتصاد كلي · توضيحي", a3_t: "كيف تحرك قرارات الفائدة العملات", a3_p: "مثال عملي يوضح كيف يمكن لتوقعات أسعار الفائدة أن تغيّر زوج عملات، باستخدام أرقام افتراضية.",
+  comp_eyebrow: "المسابقات", comp_title: "المسابقة التجريبية الشهرية", comp_sub: "التصنيفات مبنية على تداول محاكى بأموال افتراضية. ولا تعكس مهارة تداول حقيقية أو نتائج حقيقية.", comp_note: "بيانات نموذجية لعرض التصميم فقط. تتطلب المسابقات حسابات غير مفعّلة في هذه النسخة التجريبية.", c_rank: "الترتيب", c_trader: "المتداول", c_ret: "العائد المحاكى", c_badge: "الشارة", c_s1: "متداول نموذجي أ", c_s2: "متداول نموذجي ب", c_s3: "متداول نموذجي ج", b1: "ثابت", b2: "واعٍ بالمخاطر", b3: "بطل الاختبارات",
+  testi_eyebrow: "الشهادات", testi_title: "ماذا يقول المتعلمون", testi_sub: "شهادات نموذجية لعرض التصميم فقط. ستُستبدل بآراء حقيقية بإذن أصحابها.", t1: "«درس وقف الخسارة غيّر طريقة تفكيري في المخاطرة، ومارسته أولاً على المحاكي.»", t2: "«الاختبارات جعلتني أتمهل وأتحقق من فهمي قبل المتابعة.»", t3: "«شروح واضحة بلا مبالغة. والحاسبات سهلة الاستخدام.»", t_who: "شهادة نموذجية · اسم توضيحي",
+  faq_eyebrow: "الأسئلة الشائعة", faq_title: "الأسئلة الشائعة", faq_sub: "إجابات مختصرة على الأسئلة المتكررة.",
+  q1: "هل هذه المنصة وسيط؟ هل يمكنني تداول أموال حقيقية هنا؟", a1: "لا. TRADE MASTERS منصة تعليم ومحاكاة. لا تنفذ أوامر حقيقية ولا تحتفظ بأموال العملاء. أي خدمة مستقبلية بأموال حقيقية تتطلب تراخيص مناسبة ومزوداً معتمداً.",
+  q2: "هل الأسعار حقيقية؟", a2: "الأسعار في هذه الصفحة محاكاة لأغراض تعليمية. تتطلب بيانات السوق الحية مزود بيانات مرخصاً، وستكون أي أسعار حية موسومة بوضوح.",
+  q3: "هل يضمن المحاكي نتائج؟", a3q: "لا. النتائج المحاكاة لا تتنبأ بالأداء المستقبلي ولا تضمنه، ولا تعكس ظروف التداول الحقيقية مثل الانزلاق والسيولة والعواطف.",
+  q4: "هل سأحصل على شهادة؟", a4: "يمكنك الحصول على شهادة إنجاز بعد اجتياز اختبارات مستوى ما. وهي سجل تعليمي فقط، وليست شهادة مهنية أو ترخيصاً.",
+  q5: "هل تُخزَّن بياناتي؟", a5: "في هذه النسخة التجريبية، يُحفظ تقدمك في الأكاديمية وحالة المحاكي في متصفحك فقط. أما التخزين المرتبط بالحسابات فيتطلب إعداد Supabase الموضح في الخطوة التالية.",
+  foot_desc: "تداول بذكاء. تعلّم بعمق. كن خبيراً. تعليم ومحاكاة للمتداولين الطموحين.", foot_platform: "المنصة", foot_sim: "المحاكي", foot_learn: "التعلم", foot_faq: "الأسئلة الشائعة", foot_legal: "القانونية",
+  lg_privacy_l: "سياسة الخصوصية", lg_terms_l: "الشروط والأحكام", lg_risk_l: "إفصاح المخاطر", lg_disc_l: "إخلاء المسؤولية التعليمي", lg_cookies_l: "سياسة ملفات تعريف الارتباط",
+  foot_risk: "تحذير من المخاطر: ينطوي التداول على مستوى عالٍ من المخاطر، ويمكنك خسارة أموالك. يخسر معظم المتداولين أموالهم على المدى الطويل. المحتوى هنا تعليمي ومحاكاة فقط، وليس نصيحة مالية. النتائج المحاكاة والتعليمية لا تضمن الأداء المستقبلي.",
+  foot_copy: "© TRADE MASTERS. جميع الحقوق محفوظة. ستُضاف روابط التواصل الاجتماعي عند تأكيد الحسابات الرسمية.",
+  auth_msg: "الحسابات غير مفعّلة في هذه النسخة التجريبية. إعداد الحسابات في الخطوة التالية.",
+  lg_privacy_t: "سياسة الخصوصية", lg_privacy_b: "<p>تحفظ هذه النسخة في متصفحك فقط اختيار لغتك وتقدمك في الأكاديمية وحالة المحاكي. لا نجمع بيانات شخصية في هذه الصفحة. ستصف السياسة الكاملة البيانات المجمّعة عند تفعيل الحسابات، وتحتاج إلى مراجعة قانونية قبل الإطلاق.</p>",
+  lg_terms_t: "الشروط والأحكام", lg_terms_b: "<p>تقدم TRADE MASTERS محتوى تعليمياً ومحاكياً يستخدم أموالاً افتراضية. لا يجوز استخدام الموقع للتداول بأموال حقيقية. ستُنهى الشروط بعد المراجعة القانونية قبل الإطلاق.</p>",
+  lg_risk_t: "إفصاح المخاطر", lg_risk_b: "<p>ينطوي التداول على مستوى عالٍ من المخاطر، ويمكنك خسارة أموالك. يمكن للرافع المالي أن يزيد الخسائر. الأداء السابق، المحاكى أو الحقيقي، لا يضمن النتائج المستقبلية.</p>",
+  lg_disc_t: "إخلاء المسؤولية التعليمي", lg_disc_b: "<p>كل المحتوى لأغراض تعليمية ومحاكاة فقط. وهو ليس نصيحة استثمارية أو قانونية أو ضريبية، وليس توصية بشراء أي أصل أو بيعه.</p>",
+  lg_cookies_t: "سياسة ملفات تعريف الارتباط", lg_cookies_b: "<p>تستخدم هذه النسخة تخزين المتصفح (localStorage) فقط لتذكر لغتك وتقدمك في الأكاديمية وحالة المحاكي. لا تُستخدم ملفات إعلانية أو تتبعية في هذه الصفحة.</p>"
+}
+};
+
+/* =====================================================
+   LESSONS (translated per language, same order and answers)
+   ===================================================== */
+const LESSONS = {
+en: [
+  [
+    { t: "Introduction to financial markets", b: "Financial markets are places where assets such as currencies, shares, and commodities are bought and sold. Prices form from the interaction of buyers and sellers.", ex: "If more buyers than sellers want EUR at 1.0842, the price tends to rise.", q: "What sets the price in a market?", o: ["A fixed government rate", "Buyers and sellers interacting", "The broker alone"], a: 1 },
+    { t: "Forex basics and currency pairs", b: "Forex pairs quote one currency against another. In EUR/USD, EUR is the base and USD is the quote. The price shows how many USD one EUR buys.", ex: "EUR/USD at 1.0842 means 1 euro costs 1.0842 US dollars.", q: "In EUR/USD, which currency is the base?", o: ["USD", "EUR", "Both"], a: 1 },
+    { t: "Candlestick basics", b: "Each candle shows the open, high, low, and close for a period. A green (bullish) candle closes above its open; a red (bearish) candle closes below it.", ex: "A candle that opens at 10 and closes at 12 is bullish.", q: "A candle closing above its open is usually shown as?", o: ["Red", "Green", "Black"], a: 1 },
+    { t: "Trading terminology", b: "Key terms: bid (sell price), ask (buy price), spread (the gap), pip (smallest standard price move), leverage (borrowed exposure), and stop loss (automatic exit to limit loss).", ex: "If bid is 1.0841 and ask is 1.0843, the spread is 0.0002.", q: "What is the spread?", o: ["Ask minus bid", "Bid plus ask", "Close minus open"], a: 0 }
+  ],
+  [
+    { t: "Technical analysis", b: "Technical analysis studies price and volume history to identify patterns and possible turning points. It does not guarantee future results.", ex: "Traders may watch whether price repeatedly bounces from the same level.", q: "Technical analysis mainly studies?", o: ["Price and volume history", "Company accounts only", "News headlines only"], a: 0 },
+    { t: "Support and resistance", b: "Support is a price level where buying has tended to stop declines. Resistance is a level where selling has tended to stop rises.", ex: "Price falling to 100 three times and bouncing suggests support near 100.", q: "Resistance is a level where?", o: ["Buying stops declines", "Selling tends to stop rises", "Volume is zero"], a: 1 },
+    { t: "Trend analysis and chart patterns", b: "An uptrend shows higher highs and higher lows. A downtrend shows lower highs and lower lows. Patterns like double tops are common discussion points, but confirmation matters.", ex: "Higher highs and higher lows describe an uptrend.", q: "An uptrend is shown by?", o: ["Lower highs and lower lows", "Higher highs and higher lows", "Flat prices only"], a: 1 },
+    { t: "Indicators: moving averages, RSI, MACD", b: "Indicators transform price data into signals. A moving average smooths prices. RSI measures momentum on a 0 to 100 scale, with readings above 70 often called overbought and below 30 oversold.", ex: "An RSI of 78 may suggest strong recent buying, but not that a reversal is certain.", q: "RSI above 70 is often described as?", o: ["Oversold", "Overbought", "Neutral"], a: 1 }
+  ],
+  [
+    { t: "Trading strategies", b: "A strategy is a set of written rules for entries, exits, and position sizing. Test it with data before trusting it.", ex: "Rule: buy when price closes above the 20-period average, exit at a 2% stop.", q: "A strategy should include?", o: ["Only entries", "Entries, exits, and sizing rules", "Guessed profits"], a: 1 },
+    { t: "Risk management", b: "Limit risk per trade to a small share of capital, often 1% to 2%, and always define the stop before entering.", ex: "On a $10,000 account, risking 1% means accepting a $100 loss at most.", q: "On $10,000 risking 1%, the maximum intended loss is?", o: ["$1,000", "$100", "$10"], a: 1 },
+    { t: "Position sizing", b: "Position size equals the amount you can risk divided by the distance to your stop, adjusted for price per unit.", ex: "Risking $100 with a 5-point stop allows 20 units.", q: "Risking $100 with a 5-point stop allows about?", o: ["5 units", "20 units", "100 units"], a: 1 },
+    { t: "Trading psychology", b: "Fear and greed distort decisions. Use a written plan, review your journal, and avoid increasing size to recover losses.", ex: "After a loss, pausing and reviewing the trade reduces impulsive follow-ups.", q: "A good response after a loss is to?", o: ["Double the size", "Review the trade and follow the plan", "Ignore the journal"], a: 1 },
+    { t: "Backtesting", b: "Backtesting applies rules to historical data to see how they would have performed. Beware of overfitting, which tunes rules to past noise.", ex: "A strategy that only works on one exact period may be overfit.", q: "Overfitting means?", o: ["Rules tuned to past noise", "Using too little data", "Trading too often"], a: 0 }
+  ],
+  [
+    { t: "Advanced market structure", b: "Market structure tracks swing highs and lows to show whether control is shifting between buyers and sellers.", ex: "A break below the last higher low can signal a change in structure.", q: "Market structure tracks?", o: ["Swing highs and lows", "Only volume", "Only news"], a: 0 },
+    { t: "Strategy development", b: "Develop a hypothesis, define measurable rules, test out of sample, and document results honestly, including losing periods.", ex: "Splitting data into development and test periods reduces self-deception.", q: "Testing out of sample helps to?", o: ["Reduce self-deception", "Guarantee profit", "Skip documentation"], a: 0 },
+    { t: "Performance analysis", b: "Measure expectancy, drawdown, win rate, and average win versus average loss, not just total profit.", ex: "A 40% win rate can still be profitable if average wins exceed average losses.", q: "Total profit alone is insufficient because?", o: ["It ignores drawdown and risk", "It is always wrong", "It is illegal"], a: 0 },
+    { t: "Professional trading discipline", b: "Discipline means following your rules, accepting small losses, limiting risk, and reviewing your performance regularly.", ex: "A disciplined trader cuts losses as planned rather than moving the stop.", q: "Discipline is best described as?", o: ["Following your written rules consistently", "Trading as often as possible", "Never taking a loss"], a: 0 }
+  ]
+],
+fr: [
+  [
+    { t: "Introduction aux marchés financiers", b: "Les marchés financiers sont des lieux où l'on achète et vend des actifs tels que des devises, des actions et des matières premières. Les prix se forment par la rencontre des acheteurs et des vendeurs.", ex: "Si plus d'acheteurs que de vendeurs veulent de l'EUR à 1,0842, le prix tend à monter.", q: "Qu'est-ce qui fixe le prix sur un marché ?", o: ["Un taux fixé par l'État", "La rencontre des acheteurs et des vendeurs", "Le courtier seul"], a: 1 },
+    { t: "Bases du forex et paires de devises", b: "Une paire forex cote une devise contre une autre. Dans EUR/USD, l'EUR est la devise de base et l'USD la devise de cotation. Le prix indique combien de dollars vaut un euro.", ex: "EUR/USD à 1,0842 signifie qu'un euro vaut 1,0842 dollar américain.", q: "Dans EUR/USD, quelle est la devise de base ?", o: ["USD", "EUR", "Les deux"], a: 1 },
+    { t: "Bases des chandeliers japonais", b: "Chaque chandelle montre l'ouverture, le plus haut, le plus bas et la clôture d'une période. Une chandelle verte (haussière) clôture au-dessus de son ouverture ; une rouge (baissière) clôture en dessous.", ex: "Une chandelle qui ouvre à 10 et clôture à 12 est haussière.", q: "Une chandelle clôturant au-dessus de son ouverture est généralement représentée en ?", o: ["Rouge", "Vert", "Noir"], a: 1 },
+    { t: "Vocabulaire du trading", b: "Termes clés : bid (prix de vente), ask (prix d'achat), spread (l'écart), pip (plus petit mouvement de prix standard), levier (exposition empruntée) et stop loss (sortie automatique pour limiter la perte).", ex: "Si le bid est 1,0841 et l'ask 1,0843, le spread est de 0,0002.", q: "Qu'est-ce que le spread ?", o: ["Ask moins bid", "Bid plus ask", "Clôture moins ouverture"], a: 0 }
+  ],
+  [
+    { t: "Analyse technique", b: "L'analyse technique étudie l'historique des prix et des volumes pour repérer des figures et des retournements possibles. Elle ne garantit pas les résultats futurs.", ex: "Les traders peuvent observer si le prix rebondit à plusieurs reprises sur le même niveau.", q: "L'analyse technique étudie principalement ?", o: ["L'historique des prix et des volumes", "Seulement les comptes de l'entreprise", "Seulement les gros titres"], a: 0 },
+    { t: "Support et résistance", b: "Le support est un niveau de prix où les achats ont eu tendance à arrêter les baisses. La résistance est un niveau où les ventes ont eu tendance à arrêter les hausses.", ex: "Un prix qui baisse à 100 trois fois puis rebondit suggère un support près de 100.", q: "La résistance est un niveau où ?", o: ["Les achats arrêtent les baisses", "Les ventes arrêtent souvent les hausses", "Le volume est nul"], a: 1 },
+    { t: "Analyse de tendance et figures", b: "Une tendance haussière montre des sommets et des creux plus hauts. Une tendance baissière montre des sommets et des creux plus bas. Des figures comme le double sommet sont courantes, mais la confirmation compte.", ex: "Des sommets et creux plus hauts décrivent une tendance haussière.", q: "Une tendance haussière se reconnaît par ?", o: ["Des sommets et creux plus bas", "Des sommets et creux plus hauts", "Des prix plats uniquement"], a: 1 },
+    { t: "Indicateurs : moyennes mobiles, RSI, MACD", b: "Les indicateurs transforment les données de prix en signaux. Une moyenne mobile lisse les prix. Le RSI mesure la dynamique sur une échelle de 0 à 100 ; au-dessus de 70, on parle souvent de surachat, en dessous de 30 de survente.", ex: "Un RSI de 78 peut suggérer des achats récents soutenus, sans que le retournement soit certain.", q: "Un RSI supérieur à 70 est souvent décrit comme ?", o: ["Survendu", "Suracheté", "Neutre"], a: 1 }
+  ],
+  [
+    { t: "Stratégies de trading", b: "Une stratégie est un ensemble de règles écrites pour les entrées, les sorties et la taille des positions. Testez-la sur des données avant de lui faire confiance.", ex: "Règle : acheter quand le prix clôture au-dessus de la moyenne sur 20 périodes, sortir avec un stop de 2 %.", q: "Une stratégie doit comprendre ?", o: ["Seulement les entrées", "Les règles d'entrée, de sortie et de taille", "Des gains supposés"], a: 1 },
+    { t: "Gestion du risque", b: "Limitez le risque par trade à une petite part du capital, souvent 1 % à 2 %, et définissez toujours le stop avant d'entrer.", ex: "Sur un compte de 10 000 $, risquer 1 % signifie accepter une perte maximale de 100 $.", q: "Avec 10 000 $ et un risque de 1 %, la perte maximale prévue est ?", o: ["1 000 $", "100 $", "10 $"], a: 1 },
+    { t: "Dimensionnement de position", b: "La taille de position égale le montant que vous pouvez risquer divisé par la distance au stop, ajusté au prix par unité.", ex: "Risquer 100 $ avec un stop de 5 points permet 20 unités.", q: "Risquer 100 $ avec un stop de 5 points permet environ ?", o: ["5 unités", "20 unités", "100 unités"], a: 1 },
+    { t: "Psychologie du trading", b: "La peur et l'avidité faussent les décisions. Utilisez un plan écrit, relisez votre journal et n'augmentez pas la taille pour récupérer une perte.", ex: "Après une perte, marquer une pause et analyser le trade réduit les réactions impulsives.", q: "Une bonne réaction après une perte est de ?", o: ["Doubler la taille", "Analyser le trade et suivre le plan", "Ignorer le journal"], a: 1 },
+    { t: "Backtesting", b: "Le backtesting applique des règles à des données historiques pour voir comment elles auraient performé. Attention au surajustement, qui calibre les règles sur le bruit passé.", ex: "Une stratégie qui ne marche que sur une période précise est peut-être surajustée.", q: "Le surajustement signifie ?", o: ["Des règles calibrées sur le bruit passé", "Utiliser trop peu de données", "Trader trop souvent"], a: 0 }
+  ],
+  [
+    { t: "Structure de marché avancée", b: "La structure de marché suit les sommets et creux de swing pour montrer si le contrôle passe entre acheteurs et vendeurs.", ex: "Une cassure sous le dernier creux plus haut peut signaler un changement de structure.", q: "La structure de marché suit ?", o: ["Les sommets et creux de swing", "Seulement le volume", "Seulement l'actualité"], a: 0 },
+    { t: "Élaboration de stratégie", b: "Formulez une hypothèse, définissez des règles mesurables, testez hors échantillon et documentez honnêtement les résultats, y compris les périodes perdantes.", ex: "Diviser les données entre développement et test réduit l'auto-illusion.", q: "Tester hors échantillon permet de ?", o: ["Réduire l'auto-illusion", "Garantir un profit", "Éviter la documentation"], a: 0 },
+    { t: "Analyse de performance", b: "Mesurez l'espérance, le drawdown, le taux de réussite et le gain moyen face à la perte moyenne, pas seulement le profit total.", ex: "Un taux de réussite de 40 % peut rester rentable si les gains moyens dépassent les pertes moyennes.", q: "Le profit total seul est insuffisant car il ?", o: ["Ignore le drawdown et le risque", "Est toujours faux", "Est illégal"], a: 0 },
+    { t: "Discipline professionnelle", b: "La discipline consiste à suivre vos règles, accepter de petites pertes, limiter le risque et revoir régulièrement vos résultats.", ex: "Un trader discipliné coupe ses pertes comme prévu au lieu de déplacer son stop.", q: "La discipline se définit au mieux comme ?", o: ["Suivre ses règles écrites avec constance", "Trader le plus souvent possible", "Ne jamais perdre"], a: 0 }
+  ]
+],
+ar: [
+  [
+    { t: "مقدمة في الأسواق المالية", b: "الأسواق المالية أماكن يُشترى فيها ويُباع عدد من الأصول، مثل العملات والأسهم والسلع. تتشكل الأسعار من تفاعل المشترين والبائعين.", ex: "إذا أراد عدد من المشترين اليورو بسعر 1.0842 أكثر من البائعين، يميل السعر إلى الارتفاع.", q: "ما الذي يحدد السعر في السوق؟", o: ["سعر ثابت تحدده الحكومة", "تفاعل المشترين والبائعين", "الوسيط وحده"], a: 1 },
+    { t: "أساسيات الفوركس وأزواج العملات", b: "زوج الفوركس يسعّر عملة مقابل أخرى. في EUR/USD، اليورو هو العملة الأساسية والدولار هو عملة التسعير. يوضح السعر كم دولاراً يشتري اليورو الواحد.", ex: "EUR/USD عند 1.0842 يعني أن اليورو الواحد يساوي 1.0842 دولار أمريكي.", q: "في EUR/USD، ما العملة الأساسية؟", o: ["الدولار", "اليورو", "كلاهما"], a: 1 },
+    { t: "أساسيات الشموع اليابانية", b: "كل شمعة تُظهر سعر الافتتاح والأعلى والأدنى والإغلاق لفترة معينة. الشمعة الخضراء (صاعدة) تغلق فوق سعر افتتاحها، والحمراء (هابطة) تغلق تحته.", ex: "الشمعة التي تفتتح عند 10 وتغلق عند 12 تكون صاعدة.", q: "الشمعة التي تغلق فوق سعر افتتاحها تُعرض عادةً باللون؟", o: ["الأحمر", "الأخضر", "الأسود"], a: 1 },
+    { t: "مصطلحات التداول", b: "أهم المصطلحات: Bid (سعر البيع)، وAsk (سعر الشراء)، والفارق (Spread)، والنقطة (Pip) وهي أصغر حركة سعرية قياسية، والرافعة المالية (تعرض مقترض)، ووقف الخسارة (خروج تلقائي للحد من الخسارة).", ex: "إذا كان Bid هو 1.0841 وAsk هو 1.0843، فإن الفارق هو 0.0002.", q: "ما هو الفارق (Spread)؟", o: ["Ask ناقص Bid", "Bid زائد Ask", "الإغلاق ناقص الافتتاح"], a: 0 }
+  ],
+  [
+    { t: "التحليل الفني", b: "يدرس التحليل الفني تاريخ الأسعار والأحجام لتحديد الأنماط ونقاط الانعكاس المحتملة. ولا يضمن النتائج المستقبلية.", ex: "قد يراقب المتداولون ما إذا كان السعر يرتد مراراً من المستوى نفسه.", q: "يدرس التحليل الفني بشكل أساسي؟", o: ["تاريخ الأسعار والأحجام", "القوائم المالية للشركات فقط", "عناوين الأخبار فقط"], a: 0 },
+    { t: "الدعم والمقاومة", b: "الدعم مستوى سعري توقفت عنده الهبوطات عادةً بفعل الشراء. المقاومة مستوى توقفت عنده الصعود عادةً بفعل البيع.", ex: "هبوط السعر إلى 100 ثلاث مرات وارتداده في كل مرة يشير إلى دعم قرب 100.", q: "المقاومة هي مستوى حيث؟", o: ["يوقف الشراء الهبوط", "يميل البيع إلى إيقاف الصعود", "الحجم يساوي صفراً"], a: 1 },
+    { t: "تحليل الاتجاه وأنماط الرسوم", b: "الاتجاه الصاعد يظهر قمماً وقيعاناً أعلى. والاتجاه الهابط يظهر قمماً وقيعاناً أدنى. أنماط مثل القمة المزدوجة نقاط نقاش شائعة، لكن التأكيد مهم.", ex: "القمم والقيعان الأعلى تصف اتجاهاً صاعداً.", q: "يظهر الاتجاه الصاعد عبر؟", o: ["قمم وقيعان أدنى", "قمم وقيعان أعلى", "أسعار مستوية فقط"], a: 1 },
+    { t: "المؤشرات: المتوسطات المتحركة وRSI وMACD", b: "تحوّل المؤشرات بيانات الأسعار إلى إشارات. المتوسط المتحرك يُنعّم الأسعار. ويقيس RSI الزخم على مقياس من 0 إلى 100، وتُعد القراءات فوق 70 غالباً تشبعاً شرائياً، وتحت 30 تشبعاً بيعياً.", ex: "قراءة RSI عند 78 قد تشير إلى شراء قوي حديث، لكنها لا تعني أن الانعكاس مؤكد.", q: "يُوصف RSI فوق 70 غالباً بأنه؟", o: ["تشبع بيعي", "تشبع شرائي", "محايد"], a: 1 }
+  ],
+  [
+    { t: "استراتيجيات التداول", b: "الاستراتيجية مجموعة من القواعد المكتوبة للدخول والخروج وتحديد حجم المركز. اختبرها بالبيانات قبل أن تثق بها.", ex: "القاعدة: اشترِ عندما يغلق السعر فوق متوسط 20 فترة، واخرج عند وقف خسارة 2%.", q: "يجب أن تتضمن الاستراتيجية؟", o: ["قواعد الدخول فقط", "قواعد الدخول والخروج وحجم المركز", "أرباح متوقعة بالتخمين"], a: 1 },
+    { t: "إدارة المخاطر", b: "حدّد المخاطرة لكل صفقة بنسبة صغيرة من رأس المال، غالباً من 1% إلى 2%، وحدد وقف الخسارة دائماً قبل الدخول.", ex: "في حساب قيمته 10,000 دولار، مخاطرة 1% تعني قبول خسارة لا تتجاوز 100 دولار.", q: "بحساب 10,000 دولار ومخاطرة 1%، ما أقصى خسارة مقصودة؟", o: ["1,000 دولار", "100 دولار", "10 دولارات"], a: 1 },
+    { t: "تحديد حجم المركز", b: "حجم المركز يساوي المبلغ الذي يمكنك المخاطرة به مقسوماً على المسافة إلى وقف الخسارة، مع تعديله حسب سعر الوحدة.", ex: "مخاطرة 100 دولار مع وقف خسارة بمسافة 5 نقاط تسمح بـ 20 وحدة.", q: "مخاطرة 100 دولار مع وقف بمسافة 5 نقاط تسمح بحوالي؟", o: ["5 وحدات", "20 وحدة", "100 وحدة"], a: 1 },
+    { t: "علم نفس التداول", b: "الخوف والجشع يشوّهان القرارات. استخدم خطة مكتوبة، وراجع سجلك، وتجنب زيادة الحجم لتعويض الخسائر.", ex: "بعد الخسارة، يقلل التوقف لمراجعة الصفقة من ردود الفعل المتهورة.", q: "الرد الجيد بعد الخسارة هو؟", o: ["مضاعفة الحجم", "مراجعة الصفقة واتباع الخطة", "تجاهل السجل"], a: 1 },
+    { t: "الاختبار الرجعي (Backtesting)", b: "يطبّق الاختبار الرجعي القواعد على البيانات التاريخية ليرى كيف كانت ستؤدي. احذر من الإفراط في الملاءمة، أي ضبط القواعد على ضوضاء الماضي.", ex: "استراتيجية تنجح فقط في فترة واحدة محددة قد تكون مفرطة الملاءمة.", q: "الإفراط في الملاءمة يعني؟", o: ["قواعد مضبوطة على ضوضاء الماضي", "استخدام بيانات قليلة جداً", "التداول كثيراً جداً"], a: 0 }
+  ],
+  [
+    { t: "بنية السوق المتقدمة", b: "تتتبع بنية السوق القمم والقيعان المتأرجحة لتوضح ما إذا كانت السيطرة تنتقل بين المشترين والبائعين.", ex: "كسر القاع الأعلى الأخير إلى الأسفل قد يشير إلى تغيّر في البنية.", q: "تتتبع بنية السوق؟", o: ["القمم والقيعان المتأرجحة", "الحجم فقط", "الأخبار فقط"], a: 0 },
+    { t: "تطوير الاستراتيجية", b: "ضع فرضية، وحدد قواعد قابلة للقياس، واختبرها على بيانات لم تُستخدم في التطوير، ووثّق النتائج بأمانة بما فيها فترات الخسارة.", ex: "تقسيم البيانات إلى فترة تطوير وفترة اختبار يقلل من خداع النفس.", q: "الاختبار على بيانات خارج العينة يساعد على؟", o: ["تقليل خداع النفس", "ضمان الربح", "تجنب التوثيق"], a: 0 },
+    { t: "تحليل الأداء", b: "قِس التوقع، والتراجع الأقصى، ونسبة الربح، ومتوسط الربح مقابل متوسط الخسارة، لا إجمالي الربح فقط.", ex: "نسبة ربح 40% قد تظل مربحة إذا تجاوز متوسط الأرباح متوسط الخسائر.", q: "إجمالي الربح وحده غير كافٍ لأنه؟", o: ["يتجاهل التراجع والمخاطرة", "خاطئ دائماً", "غير قانوني"], a: 0 },
+    { t: "الانضباط المهني في التداول", b: "الانضباط يعني اتباع قواعدك، وقبول الخسائر الصغيرة، وتحديد المخاطر، ومراجعة أدائك بانتظام.", ex: "المتداول المنضبط يقطع خسائره كما خطط، بدلاً من تحريك وقف الخسارة.", q: "يُوصف الانضباط بأفضل صورة بأنه؟", o: ["اتباع قواعدك المكتوبة باستمرار", "التداول أكثر ما يمكن", "عدم تحمل أي خسارة أبداً"], a: 0 }
+  ]
+]
+};
+
+/* =====================================================
+   CORE DATA
+   ===================================================== */
+const ASSETS = [
+  { s: "EUR/USD", cat: "Forex", base: 1.0842, vol: 0.0004, spread: 0.0002, dp: 4, n: { en: "Euro / US Dollar", fr: "Euro / Dollar US", ar: "اليورو / الدولار الأمريكي" } },
+  { s: "GBP/USD", cat: "Forex", base: 1.2710, vol: 0.0005, spread: 0.0003, dp: 4, n: { en: "British Pound / USD", fr: "Livre sterling / Dollar US", ar: "الجنيه الإسترليني / الدولار الأمريكي" } },
+  { s: "XAU/USD", cat: "Gold", base: 2650, vol: 0.0012, spread: 0.0004, dp: 2, n: { en: "Gold / US Dollar", fr: "Or / Dollar US", ar: "الذهب / الدولار الأمريكي" } },
+  { s: "BTC/USD", cat: "Crypto", base: 94250, vol: 0.0028, spread: 0.0010, dp: 2, n: { en: "Bitcoin / US Dollar", fr: "Bitcoin / Dollar US", ar: "البيتكوين / الدولار الأمريكي" } },
+  { s: "ETH/USD", cat: "Crypto", base: 3180, vol: 0.0032, spread: 0.0012, dp: 2, n: { en: "Ethereum / US Dollar", fr: "Ethereum / Dollar US", ar: "الإيثيريوم / الدولار الأمريكي" } },
+  { s: "AAPL", cat: "Stocks", base: 212.4, vol: 0.0016, spread: 0.0006, dp: 2, n: { en: "Apple Inc.", fr: "Apple Inc.", ar: "شركة أبل" } },
+  { s: "MSFT", cat: "Stocks", base: 430, vol: 0.0014, spread: 0.0005, dp: 2, n: { en: "Microsoft Corp.", fr: "Microsoft Corp.", ar: "شركة مايكروسوفت" } },
+  { s: "US500", cat: "Indices", base: 5950, vol: 0.0009, spread: 0.0003, dp: 1, n: { en: "US 500 Index", fr: "Indice US 500", ar: "مؤشر S&P 500" } },
+  { s: "GER40", cat: "Indices", base: 22100, vol: 0.0009, spread: 0.0003, dp: 1, n: { en: "Germany 40 Index", fr: "Indice DAX 40", ar: "مؤشر DAX 40" } },
+  { s: "WTI", cat: "Commodities", base: 72, vol: 0.0030, spread: 0.0008, dp: 2, n: { en: "Crude Oil (WTI)", fr: "Pétrole brut (WTI)", ar: "النفط الخام (WTI)" } }
+];
+const TF = { "1m": 1, "5m": 3, "15m": 6, "1H": 12, "4H": 24, "1D": 48, "1W": 120 };
+const HISTORY = 7200;
+const START = 10000, COMMISSION = 1;
+
+/* =====================================================
+   I18N ENGINE
+   ===================================================== */
+let lang = "en";
+const t = (k, vars) => {
+  let s = (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.en[k] !== undefined ? T.en[k] : k);
+  if (vars) Object.keys(vars).forEach(v => { s = s.replace("{" + v + "}", vars[v]); });
+  return s;
+};
+const assetName = a => a.n[lang] || a.n.en;
+
+function applyStatic() {
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (T[lang][k] !== undefined) el.textContent = T[lang][k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".lang option").forEach(o => {});
+}
+
+function setLang(l) {
+  lang = T[l] ? l : "en";
+  try { localStorage.setItem("tm_lang_v4", lang); } catch (e) {}
+  applyStatic();
+  renderAll();
+}
+
+/* =====================================================
+   FORMATTING
+   ===================================================== */
+const fmt = (p, dp) => p.toLocaleString(lang === "ar" ? "ar-EG" : (lang === "fr" ? "fr-FR" : "en-US"), { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const usd = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const signedUsd = n => (n >= 0 ? "+" : "") + usd(n);
+const pctStr = c => (c >= 0 ? "+" : "") + c.toFixed(2) + "%";
+
+/* =====================================================
+   MARKET SIMULATION
+   ===================================================== */
+function gauss() {
+  let u = 0, v = 0;
+  while (!u) u = Math.random();
+  while (!v) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+ASSETS.forEach(a => { a.price = a.base; a.ticks = [a.base]; a.open = a.base; });
+function stepAsset(a) {
+  const shock = gauss() * a.vol;
+  const pull = ((a.base - a.price) / a.base) * 0.02;
+  a.price = Math.max(a.price * (1 + shock + pull), a.base * 0.01);
+  a.ticks.push(a.price);
+  if (a.ticks.length > HISTORY) a.ticks.shift();
+}
+for (let k = 0; k < HISTORY; k++) ASSETS.forEach(stepAsset);
+ASSETS.forEach(a => { a.open = a.ticks[0]; });
+
+const bid = a => a.price * (1 - a.spread / 2);
+const ask = a => a.price * (1 + a.spread / 2);
+const pct = a => ((a.price - a.open) / a.open) * 100;
+
+function candlesFor(a, tf, count) {
+  const g = TF[tf], src = a.ticks.slice(-count * g), out = [];
+  for (let i = 0; i + g <= src.length; i += g) {
+    const seg = src.slice(i, i + g);
+    out.push({ o: seg[0], h: Math.max(...seg), l: Math.min(...seg), c: seg[seg.length - 1] });
+  }
+  return out.slice(-count);
+}
+function smaOf(values, n) {
+  if (values.length < n) return null;
+  return values.slice(-n).reduce((x, y) => x + y, 0) / n;
+}
+function rsiOf(values, n) {
+  if (values.length < n + 1) return null;
+  let gain = 0, loss = 0;
+  const v = values.slice(-(n + 1));
+  for (let i = 1; i < v.length; i++) { const d = v[i] - v[i - 1]; if (d >= 0) gain += d; else loss -= d; }
+  if (loss === 0) return 100;
+  const rs = (gain / n) / (loss / n);
+  return 100 - 100 / (1 + rs);
+}
+
+/* =====================================================
+   HOMEPAGE MARKETS & HERO
+   ===================================================== */
+function renderMarketGrid() {
+  const cats = ["Forex", "Gold", "Crypto", "Stocks", "Indices", "Commodities"];
+  document.getElementById("marketGrid").innerHTML = cats.map(cat => {
+    const items = ASSETS.filter(a => a.cat === cat);
+    return `<div class="mcard">
+      <div class="cat">${t("cat_" + cat)}</div>
+      ${items.map(a => {
+        const c = pct(a), cls = c >= 0 ? "up" : "down";
+        return `<div class="sym"><span>${a.s}</span><span class="${cls}">${fmt(a.price, a.dp)} <small>${pctStr(c)}</small></span></div>`;
+      }).join("")}
+      <div style="margin-top:12px"><span class="pill">${t("simulated")}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function renderHero() {
+  const a = ASSETS[0];
+  const cs = candlesFor(a, "1m", 40);
+  const W = 520, H = 240, P = 16;
+  const hi = Math.max(...cs.map(k => k.h)), lo = Math.min(...cs.map(k => k.l));
+  const r = hi - lo || 1;
+  const y = v => P + ((hi - v) / r) * (H - 2 * P);
+  const slot = W / cs.length, bw = slot * 0.6;
+  let svg = "";
+  cs.forEach((k, i) => {
+    const x = i * slot + slot / 2, col = k.c >= k.o ? "#14A36B" : "#D64545";
+    svg += `<line x1="${x}" x2="${x}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}" stroke-width="1.4"/>`;
+    const tp = y(Math.max(k.o, k.c)), bt = y(Math.min(k.o, k.c));
+    svg += `<rect x="${x - bw / 2}" y="${tp}" width="${bw}" height="${Math.max(1, bt - tp)}" fill="${col}"/>`;
+  });
+  document.getElementById("heroSvg").innerHTML = svg;
+  document.getElementById("heroPx").textContent = fmt(a.price, a.dp);
+}
+
+/* =====================================================
+   SIMULATOR
+   ===================================================== */
+const sim = { balance: START, positions: [], history: [], nextId: 1, sym: 0, tf: "1m" };
+const cur = () => ASSETS[sim.sym];
+const unrealized = p => {
+  const a = ASSETS.find(x => x.s === p.sym);
+  const exit = p.side === 1 ? bid(a) : ask(a);
+  return (exit - p.entry) * p.side * p.qty;
+};
+const equityNow = () => sim.balance + sim.positions.reduce((s, p) => s + unrealized(p), 0);
+
+function simMsg(text, ok) {
+  const m = document.getElementById("simMsg");
+  m.textContent = text;
+  m.style.color = ok ? "#3ddc9b" : "#ff7b7b";
+}
+
+function openOrder(side) {
+  const a = cur();
+  const qty = Math.floor(Number(document.getElementById("qty").value));
+  const slRaw = document.getElementById("sl").value, tpRaw = document.getElementById("tp").value;
+  const sl = slRaw === "" ? null : parseFloat(slRaw);
+  const tp = tpRaw === "" ? null : parseFloat(tpRaw);
+  if (!qty || qty < 1) return simMsg(t("m_qty_err"), false);
+  const entry = side === 1 ? ask(a) : bid(a);
+  if (sl !== null && (side === 1 ? sl >= entry : sl <= entry)) return simMsg(side === 1 ? t("m_sl_buy") : t("m_sl_sell"), false);
+  if (tp !== null && (side === 1 ? tp <= entry : tp >= entry)) return simMsg(side === 1 ? t("m_tp_buy") : t("m_tp_sell"), false);
+  if (qty * entry > sim.balance) return simMsg(t("m_funds"), false);
+  sim.positions.push({ id: sim.nextId++, sym: a.s, side, qty, entry, sl, tp, dp: a.dp });
+  simMsg(t("m_opened", { side: side === 1 ? t("buy_w").toLowerCase() : t("sell_w").toLowerCase(), qty, sym: a.s, px: fmt(entry, a.dp) }), true);
+  renderSim();
+}
+
+function closePosition(p, price, reason) {
+  const pl = (price - p.entry) * p.side * p.qty;
+  sim.balance += pl;
+  sim.history.unshift({ sym: p.sym, side: p.side, qty: p.qty, entry: p.entry, exit: price, pl, reason, dp: p.dp });
+  if (sim.history.length > 50) sim.history.pop();
+  sim.positions = sim.positions.filter(x => x.id !== p.id);
+  return pl;
+}
+
+function checkSLTP() {
+  sim.positions.slice().forEach(p => {
+    const a = ASSETS.find(x => x.s === p.sym);
+    const exit = p.side === 1 ? bid(a) : ask(a);
+    let reason = null;
+    if (p.side === 1) {
+      if (p.sl !== null && exit <= p.sl) reason = t("reason_sl");
+      else if (p.tp !== null && exit >= p.tp) reason = t("reason_tp");
+    } else {
+      if (p.sl !== null && exit >= p.sl) reason = t("reason_sl");
+      else if (p.tp !== null && exit <= p.tp) reason = t("reason_tp");
+    }
+    if (reason) {
+      const pl = closePosition(p, exit, reason);
+      toast(t("m_sl_hit", { reason, sym: p.sym, pl: signedUsd(pl) }));
+    }
+  });
+}
+
+function resetDemo() {
+  sim.balance = START; sim.positions = []; sim.history = [];
+  simMsg(t("m_reset"), true);
+  renderSim();
+}
+
+function renderChart() {
+  const a = cur();
+  const cs = candlesFor(a, sim.tf, 60);
+  const W = 640, H = 320, P = 22;
+  const extras = [];
+  sim.positions.filter(p => p.sym === a.s).forEach(p => { extras.push(p.entry); if (p.sl) extras.push(p.sl); if (p.tp) extras.push(p.tp); });
+  let hi = Math.max(...cs.map(k => k.h), ...extras), lo = Math.min(...cs.map(k => k.l), ...extras);
+  const pad = (hi - lo) * 0.06 || a.price * 0.001; hi += pad; lo -= pad;
+  const r = hi - lo;
+  const y = v => P + ((hi - v) / r) * (H - 2 * P);
+  const slot = W / cs.length, bw = Math.max(2, slot * 0.62);
+  let svg = "";
+  for (let g = 0; g <= 4; g++) {
+    const gy = P + g * (H - 2 * P) / 4, gv = hi - g * r / 4;
+    svg += `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="rgba(129,144,168,.18)"/>`;
+    svg += `<text x="${W - 6}" y="${gy - 4}" fill="#8190A8" font-size="11" text-anchor="end">${fmt(gv, a.dp)}</text>`;
+  }
+  const closes = cs.map(k => k.c);
+  const pts = [];
+  for (let i = 19; i < cs.length; i++) {
+    const avg = closes.slice(i - 19, i + 1).reduce((x, z) => x + z, 0) / 20;
+    pts.push(`${i * slot + slot / 2},${y(avg)}`);
+  }
+  if (pts.length > 1) svg += `<polyline points="${pts.join(" ")}" fill="none" stroke="#D8AD57" stroke-width="1.5"/>`;
+  cs.forEach((k, i) => {
+    const x = i * slot + slot / 2, col = k.c >= k.o ? "#14A36B" : "#D64545";
+    svg += `<line x1="${x}" x2="${x}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}" stroke-width="1.4"/>`;
+    const tp = y(Math.max(k.o, k.c)), bt = y(Math.min(k.o, k.c));
+    svg += `<rect x="${x - bw / 2}" y="${tp}" width="${bw}" height="${Math.max(1, bt - tp)}" fill="${col}"/>`;
+  });
+  sim.positions.filter(p => p.sym === a.s).forEach(p => {
+    svg += `<line x1="0" x2="${W}" y1="${y(p.entry)}" y2="${y(p.entry)}" stroke="#5aa9ff" stroke-dasharray="4 4"/>`;
+    if (p.sl) svg += `<line x1="0" x2="${W}" y1="${y(p.sl)}" y2="${y(p.sl)}" stroke="#D64545" stroke-dasharray="6 4"/>`;
+    if (p.tp) svg += `<line x1="0" x2="${W}" y1="${y(p.tp)}" y2="${y(p.tp)}" stroke="#14A36B" stroke-dasharray="6 4"/>`;
+  });
+  document.getElementById("chart").innerHTML = svg;
+
+  document.getElementById("tPx").textContent = fmt(a.price, a.dp);
+  const c = pct(a), cls = c >= 0 ? "up" : "down";
+  document.getElementById("tQuote").innerHTML = `Bid <b>${fmt(bid(a), a.dp)}</b> · Ask <b>${fmt(ask(a), a.dp)}</b> · <span class="${cls}">${pctStr(c)}</span>`;
+  document.getElementById("sma").textContent = closes.length >= 20 ? fmt(smaOf(closes, 20), a.dp) : "-";
+  const rv = rsiOf(closes, 14);
+  document.getElementById("rsi").textContent = rv === null ? "-" : rv.toFixed(1);
+  document.getElementById("sess").innerHTML = `<span class="${cls}">${pctStr(c)}</span>`;
+}
+
+function renderSim() {
+  checkSLTP();
+  renderChart();
+  const eq = equityNow(), upl = eq - sim.balance;
+  document.getElementById("bal").textContent = usd(sim.balance);
+  document.getElementById("eq").textContent = usd(eq);
+  const uEl = document.getElementById("upl");
+  uEl.textContent = signedUsd(upl);
+  uEl.className = upl >= 0 ? "up" : "down";
+  const wins = sim.history.filter(h => h.pl > 0).length;
+  document.getElementById("wr").textContent = sim.history.length ? Math.round(wins / sim.history.length * 100) + "%" : "-";
+
+  const posBox = document.getElementById("posBox");
+  posBox.innerHTML = sim.positions.length
+    ? `<table class="tbl"><tr><th>${t("col_asset")}</th><th>${t("col_side")}</th><th>${t("col_qty")}</th><th>${t("col_entry")}</th><th>${t("col_pl")}</th><th></th></tr>
+      ${sim.positions.map(p => {
+        const u = unrealized(p);
+        return `<tr><td>${p.sym}</td><td>${p.side === 1 ? t("buy_w") : t("sell_w")}</td><td>${p.qty}</td><td>${fmt(p.entry, p.dp)}</td><td class="${u >= 0 ? "up" : "down"}">${signedUsd(u)}</td><td><button class="btn btn-outline btn-sm" data-close="${p.id}" style="padding:4px 8px">${t("close_btn")}</button></td></tr>`;
+      }).join("")}</table>`
+    : `<div class="empty">${t("no_pos")}</div>`;
+
+  const histBox = document.getElementById("histBox");
+  histBox.innerHTML = sim.history.length
+    ? `<table class="tbl"><tr><th>${t("col_asset")}</th><th>${t("col_side")}</th><th>${t("col_entry")}</th><th>${t("col_exit")}</th><th>${t("col_pl")}</th><th>${t("col_reason")}</th></tr>
+      ${sim.history.slice(0, 8).map(h => `<tr><td>${h.sym}</td><td>${h.side === 1 ? t("buy_w") : t("sell_w")}</td><td>${fmt(h.entry, h.dp)}</td><td>${fmt(h.exit, h.dp)}</td><td class="${h.pl >= 0 ? "up" : "down"}">${signedUsd(h.pl)}</td><td>${h.reason}</td></tr>`).join("")}</table>`
+    : `<div class="empty">${t("no_hist")}</div>`;
+}
+
+function renderSymSel() {
+  const sel = document.getElementById("symSel");
+  const current = sim.sym;
+  sel.innerHTML = ASSETS.map((a, i) => `<option value="${i}">${a.s} · ${assetName(a)}</option>`).join("");
+  sel.value = String(current);
+}
+function renderTfs() {
+  document.getElementById("tfs").innerHTML = Object.keys(TF).map(k =>
+    `<button class="${k === sim.tf ? "on" : ""}" data-tf="${k}">${k}</button>`).join("");
+}
+
+/* =====================================================
+   ACADEMY
+   ===================================================== */
+const LEVEL_KEYS = ["lvl_0", "lvl_1", "lvl_2", "lvl_3"];
+let prog = { level: 0, lesson: 0, passed: {} };
+function loadProg() {
+  try { const r = localStorage.getItem("tm_academy_v4"); if (r) prog = Object.assign(prog, JSON.parse(r)); } catch (e) {}
+}
+function saveProg() { try { localStorage.setItem("tm_academy_v4", JSON.stringify(prog)); } catch (e) {} }
+
+function renderAcademy() {
+  const lessons = LESSONS[lang][prog.level];
+  document.getElementById("levelTabs").innerHTML = LEVEL_KEYS.map((k, i) =>
+    `<button class="tab ${i === prog.level ? "active" : ""}" data-level="${i}">${t(k)}</button>`).join("");
+  const passedCount = lessons.filter((_, i) => prog.passed[`${prog.level}-${i}`]).length;
+  document.getElementById("courseBar").style.width = (passedCount / lessons.length * 100) + "%";
+  document.getElementById("lessonList").innerHTML = lessons.map((L, i) => {
+    const ok = prog.passed[`${prog.level}-${i}`];
+    return `<li class="${i === prog.lesson ? "on" : ""}" data-lesson="${i}"><span>${i + 1}. ${L.t}</span>${ok ? '<span class="ok">✓</span>' : ""}</li>`;
+  }).join("");
+  const L = lessons[prog.lesson];
+  const allPassed = lessons.every((_, i) => prog.passed[`${prog.level}-${i}`]);
+  document.getElementById("lessonBody").innerHTML = `
+    <div class="eyebrow">${t(LEVEL_KEYS[prog.level])} · ${t("lesson_word")} ${prog.lesson + 1} ${t("of_word")} ${lessons.length}</div>
+    <h3>${L.t}</h3>
+    <p>${L.b}</p>
+    <div class="example"><b>${t("example_word")}</b> ${L.ex}</div>
+    <div class="quiz">
+      <div class="eyebrow">${t("quiz_word")}</div>
+      <div class="q">${L.q}</div>
+      ${L.o.map((opt, oi) => `<label><input type="radio" name="qz" value="${oi}"> ${opt}</label>`).join("")}
+      <button class="btn btn-navy btn-sm" id="checkQuiz" style="margin-top:12px">${t("check_btn")}</button>
+      <div class="quiz-result" id="quizRes"></div>
+    </div>
+    <div class="certificate ${allPassed ? "show" : ""}">
+      <div class="eyebrow">${t("completion_word")}</div>
+      <h4>${t(LEVEL_KEYS[prog.level])}: ${t("cert_title")}</h4>
+      <div>${t("cert_body")}</div>
+      <small>${t("cert_note")}</small>
+    </div>`;
+}
+
+/* =====================================================
+   CALCULATORS
+   ===================================================== */
+const num = id => parseFloat(document.getElementById(id).value);
+const calcs = {
+  pos() {
+    const bal = num("pz_bal"), risk = num("pz_risk") / 100, en = num("pz_entry"), st = num("pz_stop");
+    if (!(bal > 0 && risk > 0 && en > 0 && st > 0) || en === st) return t("pz_err");
+    const riskAmt = bal * risk, dist = Math.abs(en - st), units = riskAmt / dist;
+    return `${t("pz_risk_amt")}: <b>${usd(riskAmt)}</b><br>${t("pz_dist")}: <b>${dist.toFixed(5)}</b><br>${t("pz_size")}: <b>${units.toFixed(2)} ${t("units")}</b><br><small>${t("pz_formula")}</small>`;
+  },
+  rr() {
+    const en = num("rr_entry"), sl = num("rr_sl"), tp = num("rr_tp");
+    if (isNaN(en) || isNaN(sl) || isNaN(tp) || en === sl) return t("rr_err");
+    const validDir = (tp > en && sl < en) || (tp < en && sl > en);
+    if (!validDir) return t("rr_dir");
+    const risk = Math.abs(en - sl), reward = Math.abs(tp - en);
+    return `${t("rr_risk")}: <b>${risk.toFixed(4)}</b> · ${t("rr_reward")}: <b>${reward.toFixed(4)}</b><br>${t("rr_ratio")}: <b>1 : ${(reward / risk).toFixed(2)}</b><br><small>${t("rr_formula")}</small>`;
+  },
+  pip() {
+    const type = document.getElementById("pip_type").value;
+    const units = num("pip_units"), n = num("pip_n"), q = num("pip_q");
+    if (!(units > 0 && n > 0)) return t("pip_err");
+    const pipSize = type === "jpy" ? 0.01 : 0.0001;
+    const perPip = type === "jpy" ? (units * pipSize) / q : units * pipSize;
+    return `${t("pip_size")}: <b>${pipSize}</b><br>${t("pip_val")}: <b>${usd(perPip)}</b><br>${t("pip_total", { n })}: <b>${usd(perPip * n)}</b><br><small>${t("pip_note")}</small>`;
+  },
+  pl() {
+    const side = Number(document.getElementById("pl_side").value), u = num("pl_units"), i = num("pl_in"), o = num("pl_out");
+    if (isNaN(u) || isNaN(i) || isNaN(o)) return t("pl_err");
+    const pl = (o - i) * side * u;
+    return `${t("pl_result")}: <b class="${pl >= 0 ? "up" : "down"}">${signedUsd(pl)}</b><br><small>${t("pl_formula")}</small>`;
+  },
+  cg() {
+    const P = num("cg_p"), M = num("cg_m"), r = num("cg_r") / 100 / 12, Y = num("cg_y");
+    if (isNaN(P) || isNaN(M) || isNaN(r) || !(Y > 0)) return t("cg_err");
+    const n = Math.round(Y * 12);
+    const fv = r === 0 ? P + M * n : P * Math.pow(1 + r, n) + M * ((Math.pow(1 + r, n) - 1) / r);
+    const contributed = P + M * n;
+    return `${t("cg_total", { y: Y })}: <b>${usd(fv)}</b><br>${t("cg_contrib")}: <b>${usd(contributed)}</b><br>${t("cg_growth")}: <b>${usd(fv - contributed)}</b><br><small>${t("cg_note")}</small>`;
+  }
+};
+
+/* =====================================================
+   LEGAL & TOAST
+   ===================================================== */
+let toastT = null;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 3200);
+}
+function openLegal(key) {
+  document.getElementById("legalTitle").textContent = t("lg_" + key + "_t");
+  document.getElementById("legalBody").innerHTML = t("lg_" + key + "_b");
+  document.getElementById("legal").classList.add("open");
+}
+
+/* =====================================================
+   RENDER ALL (dynamic parts; re-run on language change)
+   ===================================================== */
+function renderAll() {
+  renderMarketGrid();
+  renderHero();
+  renderSymSel();
+  renderTfs();
+  renderSim();
+  renderAcademy();
+  // refresh the calculator outputs that were already shown
+  document.querySelectorAll("[data-calc]").forEach(btn => {
+    const key = btn.dataset.calc;
+    const map = { pos: "out_pos", rr: "out_rr", pip: "out_pip", pl: "out_pl", cg: "out_cg" };
+    const out = document.getElementById(map[key]);
+    if (out.dataset.shown === "1") out.innerHTML = calcs[key]();
+  });
+}
+
+/* =====================================================
+   EVENTS & START
+   ===================================================== */
+(function init() {
+  try {
+    const saved = localStorage.getItem("tm_lang_v4");
+    if (saved && T[saved]) lang = saved;
+  } catch (e) {}
+  document.getElementById("lang").value = lang;
+  document.getElementById("lang").addEventListener("change", e => setLang(e.target.value));
+  applyStatic();
+
+  const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+  const authMsg = () => toast(t("auth_msg"));
+  document.getElementById("loginBtn").addEventListener("click", authMsg);
+  document.getElementById("registerBtn").addEventListener("click", authMsg);
+
+  document.getElementById("symSel").addEventListener("change", e => { sim.sym = +e.target.value; renderSim(); });
+  document.getElementById("tfs").addEventListener("click", e => {
+    const b = e.target.closest("button[data-tf]"); if (!b) return;
+    sim.tf = b.dataset.tf; renderTfs(); renderSim();
+  });
+  document.getElementById("buy").addEventListener("click", () => openOrder(1));
+  document.getElementById("sell").addEventListener("click", () => openOrder(-1));
+  document.getElementById("resetDemo").addEventListener("click", resetDemo);
+  document.getElementById("posBox").addEventListener("click", e => {
+    const b = e.target.closest("button[data-close]"); if (!b) return;
+    const p = sim.positions.find(x => String(x.id) === b.dataset.close);
+    if (p) {
+      const a = ASSETS.find(x => x.s === p.sym);
+      const exit = p.side === 1 ? bid(a) : ask(a);
+      const pl = closePosition(p, exit, t("reason_manual"));
+      toast(t("m_closed", { sym: p.sym, pl: signedUsd(pl) }));
+      renderSim();
+    }
+  });
+
+  document.querySelectorAll("[data-calc]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.calc;
+      const map = { pos: "out_pos", rr: "out_rr", pip: "out_pip", pl: "out_pl", cg: "out_cg" };
+      const out = document.getElementById(map[key]);
+      out.dataset.shown = "1";
+      out.innerHTML = calcs[key]();
+    });
+  });
+
+  loadProg();
+  document.getElementById("levelTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-level]"); if (!b) return;
+    prog.level = +b.dataset.level; prog.lesson = 0; saveProg(); renderAcademy();
+  });
+  document.getElementById("lessonList").addEventListener("click", e => {
+    const li = e.target.closest("[data-lesson]"); if (!li) return;
+    prog.lesson = +li.dataset.lesson; saveProg(); renderAcademy();
+  });
+  document.getElementById("lessonBody").addEventListener("click", e => {
+    if (e.target.id !== "checkQuiz") return;
+    const L = LESSONS[lang][prog.level][prog.lesson];
+    const chosen = document.querySelector('input[name="qz"]:checked');
+    const res = document.getElementById("quizRes");
+    if (!chosen) { res.textContent = t("choose_first"); res.style.color = "var(--slate)"; return; }
+    if (Number(chosen.value) === L.a) {
+      prog.passed[`${prog.level}-${prog.lesson}`] = true;
+      saveProg();
+      res.textContent = t("correct_msg");
+      res.style.color = "var(--up)";
+      setTimeout(() => {
+        if (prog.lesson < LESSONS[lang][prog.level].length - 1) prog.lesson++;
+        saveProg(); renderAcademy();
+      }, 900);
+    } else {
+      res.textContent = t("wrong_msg");
+      res.style.color = "var(--down)";
+    }
+  });
+
+  document.querySelectorAll("[data-legal]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); openLegal(a.dataset.legal);
+  }));
+  const closeLegal = () => document.getElementById("legal").classList.remove("open");
+  document.getElementById("legalClose").addEventListener("click", closeLegal);
+  document.getElementById("legal").addEventListener("click", e => { if (e.target.id === "legal") closeLegal(); });
+
+  renderAll();
+  setInterval(() => {
+    ASSETS.forEach(stepAsset);
+    renderMarketGrid();
+    renderHero();
+    renderSim();
+  }, 2000);
+})();
+</script>
+</body>
+</html>
